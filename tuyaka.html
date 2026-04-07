@@ -1,121 +1,441 @@
-# tuyalingo
-tuyagiin huuhded zoriulsan tuyalingo
 <!DOCTYPE html>
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Англи Үг Сурцгаая! 🌟</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WordPals 🌟</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Bubblegum+Sans&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif; }
-  body {
-    background: linear-gradient(135deg, #ffeaa7, #fab1a0, #74b9ff);
+  :root {
+    --pink: #ff6b9d;
+    --purple: #c084fc;
+    --blue: #5eead4;
+    --yellow: #fde047;
+    --orange: #fb923c;
+    --green: #4ade80;
+    --red: #f87171;
+    --sky: #7dd3fc;
+    --dark: #1e293b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(180deg, #87ceeb 0%, #fef3c7 50%, #a7f3d0 100%);
     min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--dark);
+  }
+  body {
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 20px;
+    align-items: flex-start;
+    padding: 15px;
+    position: relative;
   }
-  .game {
-    background: white;
-    border-radius: 30px;
-    padding: 30px;
-    max-width: 500px;
+
+  /* Floating background shapes */
+  .bg-shape {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.7;
+    z-index: 0;
+    animation: float-bg 6s ease-in-out infinite;
+  }
+  .bg-shape.cloud1 { top: 5%; left: 5%; font-size: 60px; }
+  .bg-shape.cloud2 { top: 10%; right: 8%; font-size: 50px; animation-delay: -2s; }
+  .bg-shape.sun { top: 15%; right: 15%; font-size: 70px; animation-delay: -1s; }
+  .bg-shape.rainbow { bottom: 10%; left: 5%; font-size: 50px; animation-delay: -3s; }
+  .bg-shape.balloon { top: 40%; right: 3%; font-size: 45px; animation-delay: -4s; }
+  .bg-shape.star1 { top: 30%; left: 8%; font-size: 30px; animation-delay: -1.5s; }
+  .bg-shape.star2 { bottom: 30%; right: 10%; font-size: 35px; animation-delay: -2.5s; }
+  @keyframes float-bg {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .app {
     width: 100%;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-    text-align: center;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
   }
-  .header {
+
+  /* Top bar */
+  .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
-    font-size: 20px;
-    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 0 5px;
   }
-  .progress-bar {
-    flex: 1;
-    height: 20px;
-    background: #eee;
-    border-radius: 10px;
-    margin: 0 15px;
+  .lang-switch {
+    display: flex;
+    gap: 6px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    padding: 4px;
+    border-radius: 20px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #64748b;
+    font-family: inherit;
+  }
+  .lang-switch button.active {
+    background: var(--purple);
+    color: white;
+  }
+  .stat-pills {
+    display: flex;
+    gap: 8px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* HOME SCREEN */
+  .home {
+    text-align: center;
+    padding: 10px 0;
+  }
+  .logo {
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: 52px;
+    color: white;
+    text-shadow:
+      3px 3px 0 var(--pink),
+      6px 6px 0 var(--purple),
+      9px 9px 20px rgba(0,0,0,0.2);
+    margin: 10px 0 5px;
+    animation: wiggle 3s ease-in-out infinite;
+    letter-spacing: 2px;
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  .mascot {
+    font-size: 100px;
+    display: inline-block;
+    animation: bounce-mascot 2s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+  }
+  @keyframes bounce-mascot {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-15px) scale(1.05); }
+  }
+  .word-of-day {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-radius: 25px;
+    padding: 18px;
+    margin: 15px 0;
+    box-shadow: 0 8px 0 #f59e0b, 0 12px 30px rgba(0,0,0,0.15);
+    border: 4px solid white;
+    position: relative;
     overflow: hidden;
+  }
+  .word-of-day::before {
+    content: '⭐';
+    position: absolute;
+    font-size: 80px;
+    opacity: 0.15;
+    right: -10px;
+    top: -20px;
+  }
+  .wod-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #d97706;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .wod-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 8px;
+  }
+  .wod-emoji { font-size: 50px; }
+  .wod-text {
+    text-align: left;
+  }
+  .wod-word {
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: 32px;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .wod-trans {
+    font-size: 16px;
+    color: #78350f;
+    font-weight: 600;
+  }
+  .wod-speaker {
+    background: white;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 15px 0;
+  }
+  .menu-tile {
+    border: none;
+    border-radius: 25px;
+    padding: 22px 12px;
+    cursor: pointer;
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.2), 0 12px 25px rgba(0,0,0,0.15);
+    border: 4px solid white;
+    transition: transform 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-tile:active { transform: translateY(4px); box-shadow: 0 4px 0 rgba(0,0,0,0.2); }
+  .menu-tile .tile-icon {
+    font-size: 50px;
+    display: block;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+  .menu-tile.lessons { background: linear-gradient(135deg, #ff6b9d, #ec4899); }
+  .menu-tile.games { background: linear-gradient(135deg, #c084fc, #a855f7); }
+  .menu-tile.progress { background: linear-gradient(135deg, #5eead4, #14b8a6); }
+  .menu-tile.daily { background: linear-gradient(135deg, #fde047, #f59e0b); }
+
+  /* SCREEN BASE */
+  .screen {
+    background: white;
+    border-radius: 30px;
+    padding: 25px 20px;
+    box-shadow: 0 15px 0 rgba(0,0,0,0.1), 0 20px 40px rgba(0,0,0,0.2);
+    border: 5px solid white;
+  }
+
+  .screen-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .icon-btn {
+    background: #f1f5f9;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #cbd5e1;
+    flex-shrink: 0;
+  }
+  .icon-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+  .screen-title {
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: 26px;
+    color: var(--dark);
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Topic grid */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .topic-card {
+    background: linear-gradient(135deg, var(--sky), #38bdf8);
+    border: 4px solid white;
+    border-radius: 22px;
+    padding: 18px 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+    font-family: inherit;
+    text-align: center;
+    position: relative;
+  }
+  .topic-card:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,0.15); }
+  .topic-card .topic-emoji { font-size: 42px; display: block; margin-bottom: 4px; }
+  .topic-card .topic-progress {
+    font-size: 11px;
+    background: rgba(255,255,255,0.3);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+    display: inline-block;
+  }
+  .topic-card.locked {
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+    cursor: not-allowed;
+  }
+  .topic-card:nth-child(4n+1) { background: linear-gradient(135deg, #ff6b9d, #ec4899); }
+  .topic-card:nth-child(4n+2) { background: linear-gradient(135deg, #fde047, #f59e0b); }
+  .topic-card:nth-child(4n+3) { background: linear-gradient(135deg, #5eead4, #14b8a6); }
+  .topic-card:nth-child(4n+4) { background: linear-gradient(135deg, #c084fc, #a855f7); }
+  .topic-card.locked { background: linear-gradient(135deg, #cbd5e1, #94a3b8) !important; }
+
+  /* Mode select */
+  .mode-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 10px 0;
+  }
+  .mode-card {
+    border: 4px solid white;
+    padding: 22px;
+    border-radius: 22px;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    font-family: inherit;
+  }
+  .mode-card:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,0.15); }
+  .mode-card.learn { background: linear-gradient(135deg, #5eead4, #14b8a6); }
+  .mode-card.test { background: linear-gradient(135deg, #fb923c, #ea580c); }
+  .mode-card .mode-icon { font-size: 50px; }
+  .mode-card .mode-desc { font-size: 13px; font-weight: 500; opacity: 0.95; display: block; margin-top: 3px; }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 16px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+    flex: 1;
+    border: 2px solid white;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
   }
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #00b894, #55efc4);
+    background: linear-gradient(90deg, var(--green), #22c55e);
     width: 0%;
     transition: width 0.5s;
   }
-  h1 { color: #6c5ce7; font-size: 22px; margin-bottom: 10px; }
+
+  /* Teach card */
+  .teach-card {
+    text-align: center;
+    padding: 15px 10px;
+  }
   .phase-label {
     display: inline-block;
-    background: #6c5ce7;
+    background: var(--purple);
     color: white;
-    padding: 5px 15px;
-    border-radius: 15px;
-    font-size: 14px;
-    margin-bottom: 10px;
+    padding: 5px 14px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
   }
-  .phase-label.test { background: #e17055; }
-
-  /* TEACH MODE */
-  .teach-card {
-    padding: 20px;
-  }
+  .phase-label.test { background: var(--orange); }
   .teach-emoji {
-    font-size: 140px;
+    font-size: 130px;
     display: inline-block;
-    animation: float 2s ease-in-out infinite;
+    animation: float-emoji 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.2));
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-3deg); }
-    50% { transform: translateY(-15px) rotate(3deg); }
+  @keyframes float-emoji {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
   }
   .teach-word {
+    font-family: 'Bubblegum Sans', cursive;
     font-size: 56px;
-    color: #e17055;
-    font-weight: bold;
-    margin: 15px 0;
-    letter-spacing: 3px;
-    animation: pop 0.6s;
-  }
-  .teach-mn {
-    font-size: 28px;
-    color: #6c5ce7;
+    color: var(--pink);
     margin: 10px 0;
+    letter-spacing: 3px;
+    text-shadow: 3px 3px 0 white, 4px 4px 0 #fbcfe8;
+    animation: pop 0.6s;
   }
   @keyframes pop {
     0% { transform: scale(0); }
     70% { transform: scale(1.2); }
     100% { transform: scale(1); }
   }
+  .teach-mn {
+    font-size: 24px;
+    color: var(--purple);
+    margin: 5px 0 15px;
+    font-weight: 600;
+  }
   .speaker-btn {
-    background: #fdcb6e;
-    border: none;
+    background: linear-gradient(135deg, var(--yellow), #f59e0b);
+    border: 4px solid white;
     width: 70px;
     height: 70px;
     border-radius: 50%;
     font-size: 32px;
     cursor: pointer;
-    box-shadow: 0 5px 0 #e1b04a;
-    margin: 15px;
-    animation: pulse 1.5s infinite;
+    box-shadow: 0 6px 0 #d97706;
+    animation: pulse-btn 1.5s infinite;
   }
-  @keyframes pulse {
+  @keyframes pulse-btn {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
+    50% { transform: scale(1.08); }
   }
-  .speaker-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #e1b04a; }
+  .speaker-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #d97706; }
 
-  .question { font-size: 22px; color: #2d3436; margin: 20px 0; min-height: 40px; }
-  .big-emoji { font-size: 100px; margin: 15px 0; }
+  /* Test UI */
+  .question {
+    font-size: 22px;
+    color: var(--dark);
+    margin: 12px 0;
+    font-weight: 600;
+    text-align: center;
+  }
+  .big-emoji {
+    font-size: 100px;
+    text-align: center;
+    margin: 10px 0;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+  }
   .word-display {
-    font-size: 42px;
-    color: #e17055;
-    font-weight: bold;
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: 44px;
+    color: var(--pink);
+    text-align: center;
     margin: 15px 0;
     cursor: pointer;
+    text-shadow: 2px 2px 0 #fbcfe8;
   }
   .options {
     display: grid;
@@ -124,432 +444,617 @@ tuyagiin huuhded zoriulsan tuyalingo
     margin: 15px 0;
   }
   .option-btn {
-    background: #74b9ff;
-    border: none;
-    padding: 18px;
-    border-radius: 18px;
+    background: linear-gradient(135deg, var(--sky), #38bdf8);
+    border: 4px solid white;
+    padding: 18px 10px;
+    border-radius: 20px;
     font-size: 22px;
     cursor: pointer;
-    transition: all 0.2s;
     color: white;
-    font-weight: bold;
+    font-weight: 700;
     min-height: 90px;
-    box-shadow: 0 5px 0 #0984e3;
+    box-shadow: 0 6px 0 #0284c7;
+    font-family: inherit;
   }
-  .option-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #0984e3; }
-  .option-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #0984e3; }
-  .option-btn.correct { background: #00b894; box-shadow: 0 5px 0 #00896d; animation: bounce 0.5s; }
-  .option-btn.wrong { background: #d63031; box-shadow: 0 5px 0 #a02525; animation: shake 0.5s; }
-  .emoji-option { font-size: 50px; }
+  .option-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #0284c7; }
+  .option-btn.correct { background: linear-gradient(135deg, var(--green), #22c55e); box-shadow: 0 6px 0 #15803d; animation: bounce 0.5s; }
+  .option-btn.wrong { background: linear-gradient(135deg, var(--red), #ef4444); box-shadow: 0 6px 0 #b91c1c; animation: shake 0.5s; }
+  .emoji-option { font-size: 55px; }
 
   .letter-slots {
     display: flex;
     justify-content: center;
     gap: 8px;
-    margin: 20px 0;
+    margin: 18px 0;
     flex-wrap: wrap;
   }
   .slot {
-    width: 45px;
-    height: 55px;
-    border: 3px dashed #74b9ff;
-    border-radius: 10px;
+    width: 48px;
+    height: 58px;
+    border: 3px dashed var(--sky);
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
-    font-weight: bold;
-    color: #2d3436;
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: 30px;
+    color: var(--dark);
+    background: #f8fafc;
   }
-  .slot.filled { border-style: solid; background: #ffeaa7; }
+  .slot.filled { border-style: solid; background: var(--yellow); border-color: #f59e0b; }
   .letters {
     display: flex;
     justify-content: center;
     gap: 8px;
     flex-wrap: wrap;
-    margin: 15px 0;
+    margin: 12px 0;
   }
   .letter-btn {
-    width: 48px;
-    height: 48px;
-    background: #fdcb6e;
-    border: none;
-    border-radius: 10px;
-    font-size: 22px;
-    font-weight: bold;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--yellow), #f59e0b);
+    border: 3px solid white;
+    border-radius: 12px;
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: 26px;
     cursor: pointer;
-    box-shadow: 0 4px 0 #e1b04a;
+    box-shadow: 0 4px 0 #d97706;
+    color: var(--dark);
   }
-  .letter-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #e1b04a; }
+  .letter-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #d97706; }
   .letter-btn.used { opacity: 0.3; pointer-events: none; }
 
-  .feedback { font-size: 26px; margin: 12px 0; min-height: 35px; font-weight: bold; }
-  .next-btn {
-    background: #00b894;
+  .feedback {
+    font-size: 24px;
+    margin: 12px 0;
+    min-height: 32px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, var(--green), #22c55e);
     color: white;
-    border: none;
-    padding: 15px 35px;
-    font-size: 20px;
+    border: 4px solid white;
+    padding: 14px 30px;
+    font-size: 18px;
     border-radius: 20px;
     cursor: pointer;
-    font-weight: bold;
-    box-shadow: 0 5px 0 #00896d;
-    margin: 8px;
+    font-weight: 700;
+    box-shadow: 0 6px 0 #15803d;
+    margin: 6px 4px;
+    font-family: inherit;
   }
-  .next-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #00896d; }
-  .next-btn.yellow { background: #fdcb6e; box-shadow: 0 5px 0 #e1b04a; color: #2d3436; }
-  .hidden { display: none; }
-
-  .home-btn {
-    background: #fd79a8;
-    border: none;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    font-size: 22px;
-    cursor: pointer;
-    box-shadow: 0 4px 0 #c44569;
-  }
-  .home-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #c44569; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #15803d; }
+  .btn.yellow { background: linear-gradient(135deg, var(--yellow), #f59e0b); color: var(--dark); box-shadow: 0 6px 0 #d97706; }
+  .btn.yellow:active { box-shadow: 0 3px 0 #d97706; }
+  .btn.pink { background: linear-gradient(135deg, var(--pink), #ec4899); box-shadow: 0 6px 0 #be185d; }
+  .btn.pink:active { box-shadow: 0 3px 0 #be185d; }
+  .btn.purple { background: linear-gradient(135deg, var(--purple), #a855f7); box-shadow: 0 6px 0 #7e22ce; }
+  .btn.purple:active { box-shadow: 0 3px 0 #7e22ce; }
 
   .hint-btn {
-    background: #a29bfe;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 18px;
-    font-size: 18px;
+    background: linear-gradient(135deg, var(--purple), #a855f7);
+    border: 3px solid white;
+    padding: 10px 22px;
+    border-radius: 16px;
+    font-size: 16px;
     color: white;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 5px 0 #6c5ce7;
-    margin: 10px 5px;
+    box-shadow: 0 5px 0 #7e22ce;
+    margin: 8px 4px;
+    font-family: inherit;
   }
-  .hint-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #6c5ce7; }
+  .hint-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 #7e22ce; }
   .hint-btn:disabled { opacity: 0.4; pointer-events: none; }
-
   .hint-text {
-    font-size: 22px;
-    color: #6c5ce7;
-    font-weight: bold;
-    margin: 10px 0;
-    min-height: 30px;
-    animation: pop 0.4s;
+    font-size: 20px;
+    color: var(--purple);
+    font-weight: 700;
+    margin: 8px 0;
+    min-height: 28px;
+    text-align: center;
   }
 
+  /* End screen */
+  .end-screen { padding: 15px; text-align: center; }
+  .trophy {
+    font-size: 110px;
+    animation: bounce-mascot 1.2s infinite;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.2));
+  }
+  .end-title {
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: 36px;
+    color: var(--purple);
+    margin: 10px 0;
+  }
+  .stars-earned {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+    font-size: 50px;
+  }
+  .star {
+    animation: pop 0.6s;
+  }
+  .star.empty { opacity: 0.25; }
+
+  /* Modal */
   .modal-bg {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
     background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 100;
+    padding: 20px;
   }
   .modal {
     background: white;
     border-radius: 25px;
-    padding: 30px;
+    padding: 25px;
     text-align: center;
     max-width: 320px;
+    border: 5px solid white;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
   }
-  .modal h3 { color: #2d3436; margin-bottom: 20px; font-size: 22px; }
+  .modal h3 {
+    font-family: 'Bubblegum Sans', cursive;
+    color: var(--dark);
+    margin-bottom: 12px;
+    font-size: 24px;
+  }
 
-  @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
-
-  .end-screen { padding: 20px; }
-  .end-screen h2 { color: #6c5ce7; font-size: 30px; margin-bottom: 15px; }
-  .trophy { font-size: 110px; animation: bounce 1s infinite; }
-
-  /* Level select */
-  .level-grid {
+  /* Progress screen */
+  .stat-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin: 20px 0;
+    gap: 12px;
+    margin: 15px 0;
   }
-  .level-card {
-    background: #74b9ff;
-    border: none;
-    padding: 20px;
-    border-radius: 20px;
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 0 #0984e3;
+  .stat-card {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 3px solid white;
+    border-radius: 18px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.1);
   }
-  .level-card.locked {
-    background: #b2bec3;
-    box-shadow: 0 5px 0 #636e72;
-    cursor: not-allowed;
+  .stat-card .stat-emoji { font-size: 36px; }
+  .stat-card .stat-num {
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: 28px;
+    color: var(--dark);
   }
-  .level-card:not(.locked):active { transform: translateY(2px); box-shadow: 0 2px 0 #0984e3; }
-  .level-emoji { font-size: 40px; display: block; margin-bottom: 5px; }
+  .stat-card .stat-label { font-size: 12px; color: #64748b; font-weight: 600; }
 
-  .mode-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
-    margin: 25px 0;
-  }
-  .mode-card {
-    background: #74b9ff;
-    border: none;
-    padding: 25px;
-    border-radius: 20px;
-    color: white;
-    font-size: 22px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 0 #0984e3;
+  .topic-progress-list { margin-top: 10px; }
+  .topic-row {
     display: flex;
     align-items: center;
-    gap: 15px;
-    text-align: left;
-  }
-  .mode-card.test { background: #e17055; box-shadow: 0 5px 0 #b8553d; }
-  .mode-card:active { transform: translateY(2px); box-shadow: 0 2px 0 #0984e3; }
-  .mode-card.test:active { box-shadow: 0 2px 0 #b8553d; }
-  .mode-card .mode-emoji { font-size: 50px; }
-  .mode-card .mode-desc { font-size: 14px; font-weight: normal; opacity: 0.9; display: block; margin-top: 4px; }
-
-  .back-btn {
-    background: #b2bec3;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 15px;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 0 #636e72;
-    margin-top: 10px;
-  }
-  .back-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #636e72; }
-
-  .lang-switch {
-    display: flex;
-    justify-content: center;
     gap: 10px;
-    margin-bottom: 15px;
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 14px;
+    margin-bottom: 8px;
   }
-  .lang-switch button {
-    background: #dfe6e9;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 15px;
-    font-size: 14px;
-    font-weight: bold;
+  .topic-row .row-emoji { font-size: 28px; }
+  .topic-row .row-name { flex: 1; font-weight: 700; font-size: 14px; }
+  .topic-row .row-count { font-size: 13px; color: #64748b; font-weight: 600; }
+
+  /* Memory game */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 15px 0;
+  }
+  .memory-card {
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--purple), #a855f7);
+    border: 3px solid white;
+    border-radius: 14px;
     cursor: pointer;
-    color: #636e72;
-    box-shadow: 0 3px 0 #b2bec3;
-  }
-  .lang-switch button.active {
-    background: #6c5ce7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
     color: white;
-    box-shadow: 0 3px 0 #4834d4;
+    box-shadow: 0 4px 0 #7e22ce;
+    font-family: inherit;
+    text-align: center;
+    padding: 4px;
+    transition: transform 0.3s;
   }
-  .lang-switch button:active { transform: translateY(2px); box-shadow: 0 1px 0 #b2bec3; }
+  .memory-card.flipped {
+    background: white;
+    color: var(--dark);
+    border-color: var(--yellow);
+  }
+  .memory-card.matched {
+    background: linear-gradient(135deg, var(--green), #22c55e);
+    color: white;
+    pointer-events: none;
+    animation: pop 0.5s;
+  }
+  .memory-card .mem-emoji { font-size: 28px; }
+  .memory-card .mem-word {
+    font-family: 'Bubblegum Sans', cursive;
+    font-size: 18px;
+  }
+
+  /* Speed game */
+  .speed-display {
+    text-align: center;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 4px solid white;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 15px 0;
+    box-shadow: 0 6px 0 #f59e0b;
+  }
+  .speed-emoji-big { font-size: 90px; }
+  .speed-timer {
+    height: 12px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .speed-timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--yellow), var(--red));
+    transition: width 0.1s linear;
+  }
+
+  /* Games menu */
+  .games-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .game-card {
+    border: 4px solid white;
+    border-radius: 22px;
+    padding: 18px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    font-family: inherit;
+  }
+  .game-card:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,0.15); }
+  .game-card .gc-emoji { font-size: 50px; }
+  .game-card .gc-title { font-size: 19px; }
+  .game-card .gc-desc { font-size: 12px; font-weight: 500; opacity: 0.9; }
+  .game-card.memory { background: linear-gradient(135deg, var(--purple), #a855f7); }
+  .game-card.speed { background: linear-gradient(135deg, var(--orange), #ea580c); }
+  .game-card.match { background: linear-gradient(135deg, var(--blue), #14b8a6); }
+
+  .hidden { display: none !important; }
+  @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+  @media (max-width: 380px) {
+    .logo { font-size: 42px; }
+    .menu-tile { padding: 18px 8px; font-size: 16px; }
+    .menu-tile .tile-icon { font-size: 42px; }
+  }
 </style>
 </head>
 <body>
-<div class="game">
-  <div class="lang-switch">
-    <button id="lang-mn" onclick="setLang('mn')">🇲🇳 МН</button>
-    <button id="lang-ko" onclick="setLang('ko')">🇰🇷 한국어</button>
+<div class="bg-shape cloud1">☁️</div>
+<div class="bg-shape cloud2">☁️</div>
+<div class="bg-shape sun">🌞</div>
+<div class="bg-shape rainbow">🌈</div>
+<div class="bg-shape balloon">🎈</div>
+<div class="bg-shape star1">⭐</div>
+<div class="bg-shape star2">✨</div>
+
+<div class="app">
+  <div class="topbar">
+    <div class="lang-switch">
+      <button id="lang-mn" onclick="setLang('mn')">🇲🇳 МН</button>
+      <button id="lang-ko" onclick="setLang('ko')">🇰🇷 한국어</button>
+    </div>
+    <div class="stat-pills">
+      <div class="pill">⭐ <span id="total-score">0</span></div>
+    </div>
   </div>
-  <div class="header hidden" id="header">
-    <button class="home-btn" onclick="confirmHome()">🏠</button>
-    <div>⭐ <span id="score">0</span></div>
-    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
-    <div>❤️ <span id="lives">3</span></div>
-  </div>
-  <h1 id="title">🌟 English Words! 🌟</h1>
-  <div id="game-area"></div>
-  <div class="feedback" id="feedback"></div>
-  <button class="next-btn hidden" id="next-btn">➡️</button>
+  <div id="root"></div>
 </div>
 
 <script>
+// ============================================================
+// I18N
+// ============================================================
 const i18n = {
   mn: {
-    title: "🌟 Англи Үг Сурцгаая! 🌟",
-    chooseLevel: "🌟 Түвшинээ сонго! 🌟",
+    appName: "WordPals",
+    tagline: "Англи үг сурцгаая!",
+    wordOfDay: "Өдрийн үг",
+    lessons: "Хичээл",
+    lessonsDesc: "Сурах + Шалгалт",
+    games: "Тоглоом",
+    gamesDesc: "Цээжлэх, хурдны",
+    progress: "Миний амжилт",
+    progressDesc: "Оноо ба ахиц",
+    daily: "Өдрийн үг",
+    chooseTopic: "Сэдэв сонго!",
+    chooseMode: "Юу хиймээр байна?",
     learn: "Сурах",
-    learnDesc: "Шинэ үг танилцах, дуудлага сонсох",
+    learnDesc: "Шинэ үг танилцана",
     test: "Шалгалт",
-    testDesc: "Сурснаа шалгаж, оноо цуглуул",
-    back: "← Буцах",
-    learnLabel: "📚 Сурах",
-    testLabel: "📝 Шалгалт",
+    testDesc: "Сурснаа шалгана",
+    learnLabel: "Сурах",
+    testLabel: "Шалгалт",
     whatIs: "Энэ юу вэ?",
-    listenChoose: "Сонсож сонго!",
+    listenChoose: "Сонсоод сонго!",
     arrangeLetters: "Үсгүүдийг эмхэл!",
     correct: "🎉 Зөв!",
     correctAns: "Зөв нь:",
-    next: "Дараагийнх ➡️",
-    takeTest: "✅ Шалгалт өгөх!",
+    next: "Дараагийнх",
+    takeTest: "✅ Шалгалт",
     clear: "🔄 Цэвэрлэх",
-    hint: "💡 Hint (-1 ❤️)",
-    youDidIt: "Чи дийлсэн!",
-    tryAgain: "Дахин оролдоё!",
+    hint: "💡 Зөвлөгөө",
+    youDidIt: "Гайхалтай!",
+    tryAgain: "Дахин оролд!",
     points: "оноо",
-    newLevel: "🔓 Шинэ түвшин нээгдлээ!",
-    retryTest: "🔄 Дахин шалгах",
-    menu: "🏠 Цэс",
     learnedWell: "Сайн сурлаа!",
     takeTestNow: "Одоо шалгалт өгөх үү?",
-    takeTestBtn: "📝 Шалгалт өгөх",
-    learnAgain: "🔄 Дахин сурах",
+    takeTestBtn: "📝 Шалгалт",
+    learnAgain: "🔄 Дахин",
     backToMenu: "Цэс рүү буцах уу?",
     progressLost: "Энэ түвшний ахиц алдагдана",
     yes: "Тийм",
     no: "Үгүй",
-    levels: ["Амьтад", "Өнгө & Байгаль", "Хоол", "Гэр бүл & Бие"]
+    menu: "🏠 Цэс",
+    retry: "🔄 Дахин",
+    chooseGame: "Тоглоомоо сонго!",
+    memoryGame: "Цээжлэх",
+    memoryDesc: "Үг ба зургийг тааруул",
+    speedGame: "Хурдны",
+    speedDesc: "Цаг гүйж байна!",
+    matchGame: "Холбогч",
+    matchDesc: "Зургийг үгтэй холбо",
+    wordsLearned: "Сурсан үг",
+    streakDays: "Дараалал",
+    totalStars: "Нийт од",
+    levelsDone: "Дууссан",
+    progressByTopic: "Сэдэв тус бүрээр",
+    needTopicFirst: "Эхлээд сэдэв сонго!",
+    timeUp: "⏰ Цаг дууслаа!",
+    matched: "🎊 Олдлоо!",
+    streakBonus: "🔥 Дараалал!",
   },
   ko: {
-    title: "🌟 영어 단어 배우기! 🌟",
-    chooseLevel: "🌟 레벨을 선택하세요! 🌟",
+    appName: "WordPals",
+    tagline: "영어 단어를 배워요!",
+    wordOfDay: "오늘의 단어",
+    lessons: "수업",
+    lessonsDesc: "배우기 + 테스트",
+    games: "게임",
+    gamesDesc: "기억하기, 빠르게",
+    progress: "내 진행",
+    progressDesc: "점수와 진척도",
+    daily: "오늘의 단어",
+    chooseTopic: "주제를 골라요!",
+    chooseMode: "뭐 할까요?",
     learn: "배우기",
-    learnDesc: "새 단어 익히고 발음 듣기",
+    learnDesc: "새 단어를 익혀요",
     test: "테스트",
-    testDesc: "배운 것을 확인하고 점수 모으기",
-    back: "← 뒤로",
-    learnLabel: "📚 배우기",
-    testLabel: "📝 테스트",
+    testDesc: "배운 것을 확인해요",
+    learnLabel: "배우기",
+    testLabel: "테스트",
     whatIs: "이것은 무엇일까요?",
-    listenChoose: "듣고 골라보세요!",
-    arrangeLetters: "글자를 맞춰보세요!",
+    listenChoose: "듣고 골라요!",
+    arrangeLetters: "글자를 맞춰요!",
     correct: "🎉 정답!",
     correctAns: "정답:",
-    next: "다음 ➡️",
-    takeTest: "✅ 테스트 보기!",
+    next: "다음",
+    takeTest: "✅ 테스트",
     clear: "🔄 지우기",
-    hint: "💡 힌트 (-1 ❤️)",
+    hint: "💡 힌트",
     youDidIt: "잘했어요!",
     tryAgain: "다시 해봐요!",
     points: "점",
-    newLevel: "🔓 새 레벨이 열렸어요!",
-    retryTest: "🔄 다시 테스트",
-    menu: "🏠 메뉴",
     learnedWell: "잘 배웠어요!",
-    takeTestNow: "이제 테스트를 볼까요?",
-    takeTestBtn: "📝 테스트 보기",
-    learnAgain: "🔄 다시 배우기",
-    backToMenu: "메뉴로 돌아갈까요?",
+    takeTestNow: "이제 테스트 볼까요?",
+    takeTestBtn: "📝 테스트",
+    learnAgain: "🔄 다시",
+    backToMenu: "메뉴로 갈까요?",
     progressLost: "이 레벨의 진행이 사라져요",
     yes: "네",
     no: "아니요",
-    levels: ["동물", "색깔 & 자연", "음식", "가족 & 몸"]
+    menu: "🏠 메뉴",
+    retry: "🔄 다시",
+    chooseGame: "게임을 골라요!",
+    memoryGame: "기억하기",
+    memoryDesc: "단어와 그림을 맞춰요",
+    speedGame: "빠르게",
+    speedDesc: "시간이 가요!",
+    matchGame: "연결하기",
+    matchDesc: "그림과 단어를 연결",
+    wordsLearned: "배운 단어",
+    streakDays: "연속",
+    totalStars: "총 별",
+    levelsDone: "완료",
+    progressByTopic: "주제별",
+    needTopicFirst: "먼저 주제를 골라요!",
+    timeUp: "⏰ 시간 끝!",
+    matched: "🎊 맞았어요!",
+    streakBonus: "🔥 연속!",
   }
 };
 
 let lang = localStorage.getItem('lang') || 'mn';
 const t = () => i18n[lang];
 
-const levels = [
+// ============================================================
+// VOCABULARY (8 topics x ~10 words = 80 words)
+// ============================================================
+const topics = [
   {
-    emoji: "🐱",
+    id: 'animals', emoji: '🐾',
+    name: { mn: 'Амьтад', ko: '동물' },
     words: [
-      { word: "CAT", emoji: "🐱", mn: "муур", ko: "고양이" },
-      { word: "DOG", emoji: "🐶", mn: "нохой", ko: "개" },
-      { word: "PIG", emoji: "🐷", mn: "гахай", ko: "돼지" },
-      { word: "COW", emoji: "🐮", mn: "үнээ", ko: "소" },
+      { word: 'CAT', emoji: '🐱', mn: 'муур', ko: '고양이' },
+      { word: 'DOG', emoji: '🐶', mn: 'нохой', ko: '개' },
+      { word: 'PIG', emoji: '🐷', mn: 'гахай', ko: '돼지' },
+      { word: 'COW', emoji: '🐮', mn: 'үнээ', ko: '소' },
+      { word: 'FOX', emoji: '🦊', mn: 'үнэг', ko: '여우' },
+      { word: 'BEAR', emoji: '🐻', mn: 'баавгай', ko: '곰' },
+      { word: 'LION', emoji: '🦁', mn: 'арслан', ko: '사자' },
+      { word: 'FROG', emoji: '🐸', mn: 'мэлхий', ko: '개구리' },
+      { word: 'BIRD', emoji: '🐦', mn: 'шувуу', ko: '새' },
+      { word: 'DUCK', emoji: '🦆', mn: 'нугас', ko: '오리' },
     ]
   },
   {
-    emoji: "🌈",
+    id: 'colors', emoji: '🌈',
+    name: { mn: 'Өнгө', ko: '색깔' },
     words: [
-      { word: "RED", emoji: "🔴", mn: "улаан", ko: "빨강" },
-      { word: "BLUE", emoji: "🔵", mn: "хөх", ko: "파랑" },
-      { word: "SUN", emoji: "☀️", mn: "нар", ko: "해" },
-      { word: "STAR", emoji: "⭐", mn: "од", ko: "별" },
+      { word: 'RED', emoji: '🔴', mn: 'улаан', ko: '빨강' },
+      { word: 'BLUE', emoji: '🔵', mn: 'хөх', ko: '파랑' },
+      { word: 'GREEN', emoji: '🟢', mn: 'ногоон', ko: '초록' },
+      { word: 'YELLOW', emoji: '🟡', mn: 'шар', ko: '노랑' },
+      { word: 'BLACK', emoji: '⚫', mn: 'хар', ko: '검정' },
+      { word: 'WHITE', emoji: '⚪', mn: 'цагаан', ko: '하양' },
+      { word: 'PINK', emoji: '🌸', mn: 'ягаан', ko: '분홍' },
+      { word: 'ORANGE', emoji: '🟠', mn: 'улбар шар', ko: '주황' },
+      { word: 'PURPLE', emoji: '🟣', mn: 'нил', ko: '보라' },
+      { word: 'BROWN', emoji: '🟤', mn: 'хүрэн', ko: '갈색' },
     ]
   },
   {
-    emoji: "🍎",
+    id: 'food', emoji: '🍎',
+    name: { mn: 'Хоол', ko: '음식' },
     words: [
-      { word: "EGG", emoji: "🥚", mn: "өндөг", ko: "달걀" },
-      { word: "MILK", emoji: "🥛", mn: "сүү", ko: "우유" },
-      { word: "FISH", emoji: "🐟", mn: "загас", ko: "물고기" },
-      { word: "CAKE", emoji: "🍰", mn: "бялуу", ko: "케이크" },
+      { word: 'EGG', emoji: '🥚', mn: 'өндөг', ko: '달걀' },
+      { word: 'MILK', emoji: '🥛', mn: 'сүү', ko: '우유' },
+      { word: 'FISH', emoji: '🐟', mn: 'загас', ko: '물고기' },
+      { word: 'CAKE', emoji: '🍰', mn: 'бялуу', ko: '케이크' },
+      { word: 'APPLE', emoji: '🍎', mn: 'алим', ko: '사과' },
+      { word: 'BREAD', emoji: '🍞', mn: 'талх', ko: '빵' },
+      { word: 'RICE', emoji: '🍚', mn: 'будаа', ko: '밥' },
+      { word: 'MEAT', emoji: '🍖', mn: 'мах', ko: '고기' },
+      { word: 'WATER', emoji: '💧', mn: 'ус', ko: '물' },
+      { word: 'JUICE', emoji: '🧃', mn: 'жүүс', ko: '주스' },
     ]
   },
   {
-    emoji: "👨‍👩‍👧",
+    id: 'family', emoji: '👨‍👩‍👧',
+    name: { mn: 'Гэр бүл', ko: '가족' },
     words: [
-      { word: "MOM", emoji: "👩", mn: "ээж", ko: "엄마" },
-      { word: "DAD", emoji: "👨", mn: "аав", ko: "아빠" },
-      { word: "EYE", emoji: "👁️", mn: "нүд", ko: "눈" },
-      { word: "EAR", emoji: "👂", mn: "чих", ko: "귀" },
+      { word: 'MOM', emoji: '👩', mn: 'ээж', ko: '엄마' },
+      { word: 'DAD', emoji: '👨', mn: 'аав', ko: '아빠' },
+      { word: 'BABY', emoji: '👶', mn: 'нярай', ko: '아기' },
+      { word: 'BOY', emoji: '👦', mn: 'хүү', ko: '남자아이' },
+      { word: 'GIRL', emoji: '👧', mn: 'охин', ko: '여자아이' },
+      { word: 'EYE', emoji: '👁️', mn: 'нүд', ko: '눈' },
+      { word: 'EAR', emoji: '👂', mn: 'чих', ko: '귀' },
+      { word: 'HAND', emoji: '✋', mn: 'гар', ko: '손' },
+      { word: 'FOOT', emoji: '🦶', mn: 'хөл', ko: '발' },
+      { word: 'NOSE', emoji: '👃', mn: 'хамар', ko: '코' },
+    ]
+  },
+  {
+    id: 'numbers', emoji: '🔢',
+    name: { mn: 'Тоо', ko: '숫자' },
+    words: [
+      { word: 'ONE', emoji: '1️⃣', mn: 'нэг', ko: '하나' },
+      { word: 'TWO', emoji: '2️⃣', mn: 'хоёр', ko: '둘' },
+      { word: 'THREE', emoji: '3️⃣', mn: 'гурав', ko: '셋' },
+      { word: 'FOUR', emoji: '4️⃣', mn: 'дөрөв', ko: '넷' },
+      { word: 'FIVE', emoji: '5️⃣', mn: 'тав', ko: '다섯' },
+      { word: 'SIX', emoji: '6️⃣', mn: 'зургаа', ko: '여섯' },
+      { word: 'SEVEN', emoji: '7️⃣', mn: 'долоо', ko: '일곱' },
+      { word: 'EIGHT', emoji: '8️⃣', mn: 'найм', ko: '여덟' },
+      { word: 'NINE', emoji: '9️⃣', mn: 'ес', ko: '아홉' },
+      { word: 'TEN', emoji: '🔟', mn: 'арав', ko: '열' },
+    ]
+  },
+  {
+    id: 'clothes', emoji: '👕',
+    name: { mn: 'Хувцас', ko: '옷' },
+    words: [
+      { word: 'HAT', emoji: '🎩', mn: 'малгай', ko: '모자' },
+      { word: 'SHIRT', emoji: '👕', mn: 'цамц', ko: '셔츠' },
+      { word: 'SHOES', emoji: '👟', mn: 'гутал', ko: '신발' },
+      { word: 'SOCKS', emoji: '🧦', mn: 'оймс', ko: '양말' },
+      { word: 'COAT', emoji: '🧥', mn: 'пальто', ko: '코트' },
+      { word: 'DRESS', emoji: '👗', mn: 'даашинз', ko: '드레스' },
+      { word: 'PANTS', emoji: '👖', mn: 'өмд', ko: '바지' },
+      { word: 'SCARF', emoji: '🧣', mn: 'ороолт', ko: '목도리' },
+      { word: 'GLOVE', emoji: '🧤', mn: 'бээлий', ko: '장갑' },
+      { word: 'BAG', emoji: '🎒', mn: 'цүнх', ko: '가방' },
+    ]
+  },
+  {
+    id: 'transport', emoji: '🚗',
+    name: { mn: 'Тээвэр', ko: '교통' },
+    words: [
+      { word: 'CAR', emoji: '🚗', mn: 'машин', ko: '자동차' },
+      { word: 'BUS', emoji: '🚌', mn: 'автобус', ko: '버스' },
+      { word: 'BIKE', emoji: '🚲', mn: 'дугуй', ko: '자전거' },
+      { word: 'TRAIN', emoji: '🚂', mn: 'галт тэрэг', ko: '기차' },
+      { word: 'PLANE', emoji: '✈️', mn: 'онгоц', ko: '비행기' },
+      { word: 'BOAT', emoji: '⛵', mn: 'завь', ko: '배' },
+      { word: 'SHIP', emoji: '🚢', mn: 'усан онгоц', ko: '큰 배' },
+      { word: 'TAXI', emoji: '🚕', mn: 'такси', ko: '택시' },
+      { word: 'TRUCK', emoji: '🚚', mn: 'ачааны машин', ko: '트럭' },
+      { word: 'ROCKET', emoji: '🚀', mn: 'пуужин', ko: '로켓' },
+    ]
+  },
+  {
+    id: 'nature', emoji: '🌳',
+    name: { mn: 'Байгаль', ko: '자연' },
+    words: [
+      { word: 'SUN', emoji: '☀️', mn: 'нар', ko: '해' },
+      { word: 'MOON', emoji: '🌙', mn: 'сар', ko: '달' },
+      { word: 'STAR', emoji: '⭐', mn: 'од', ko: '별' },
+      { word: 'TREE', emoji: '🌳', mn: 'мод', ko: '나무' },
+      { word: 'FLOWER', emoji: '🌸', mn: 'цэцэг', ko: '꽃' },
+      { word: 'RAIN', emoji: '🌧️', mn: 'бороо', ko: '비' },
+      { word: 'SNOW', emoji: '❄️', mn: 'цас', ko: '눈' },
+      { word: 'CLOUD', emoji: '☁️', mn: 'үүл', ko: '구름' },
+      { word: 'FIRE', emoji: '🔥', mn: 'гал', ko: '불' },
+      { word: 'LEAF', emoji: '🍃', mn: 'навч', ko: '잎' },
     ]
   },
 ];
 
-let currentLevel = 0;
-let unlockedLevel = 0;
-let phase = "menu"; // menu, teach, test, end
-let teachIndex = 0;
-let testIndex = 0;
-let testQueue = [];
-let score = 0;
-let lives = 3;
-let currentWord = null;
-let currentAnswer = "";
-let hintUsed = false;
+// ============================================================
+// STATE
+// ============================================================
+let state = JSON.parse(localStorage.getItem('wordpals_state') || '{}');
+state.totalScore = state.totalScore || 0;
+state.learnedWords = state.learnedWords || {};  // {word: true}
+state.topicProgress = state.topicProgress || {}; // {topicId: {learned: n, tested: n, bestScore: n}}
+state.lastDailyDate = state.lastDailyDate || null;
+state.dailyWord = state.dailyWord || null;
 
+function saveState() {
+  localStorage.setItem('wordpals_state', JSON.stringify(state));
+  document.getElementById('total-score').textContent = state.totalScore;
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
 const $ = id => document.getElementById(id);
-
-function useHint() {
-  if (hintUsed || lives <= 1) return;
-  hintUsed = true;
-  lives--;
-  updateHeader();
-  $('hint-btn').disabled = true;
-
-  const item = testQueue[testIndex];
-  if (item.type === 0) {
-    $('hint-text').textContent = `🔤 "${currentAnswer[0]}..." (${currentWord[lang]})`;
-  } else if (item.type === 1) {
-    $('hint-text').textContent = `📖 ${currentWord[lang]}`;
-  } else {
-    const nextIdx = placedLetters.length;
-    if (nextIdx < currentAnswer.length) {
-      const needed = currentAnswer[nextIdx];
-      const btns = document.querySelectorAll('.letter-btn:not(.used)');
-      for (const b of btns) {
-        if (b.textContent === needed) {
-          b.click();
-          break;
-        }
-      }
-    }
-    $('hint-text').textContent = `🔤 ${currentWord[lang]}`;
-  }
-}
-
-function setLang(l) {
-  lang = l;
-  localStorage.setItem('lang', l);
-  document.getElementById('lang-mn').classList.toggle('active', l === 'mn');
-  document.getElementById('lang-ko').classList.toggle('active', l === 'ko');
-  if (phase === 'menu') showMenu();
-  else if (phase === 'mode') showModeSelect();
-}
-
-function confirmHome() {
-  $('game-area').insertAdjacentHTML('beforeend', `
-    <div class="modal-bg" id="modal">
-      <div class="modal">
-        <h3>${t().backToMenu}</h3>
-        <div style="font-size:14px;color:#636e72;margin-bottom:15px;">${t().progressLost}</div>
-        <button class="next-btn" onclick="document.getElementById('modal').remove(); showMenu();">${t().yes}</button>
-        <button class="next-btn yellow" onclick="document.getElementById('modal').remove();">${t().no}</button>
-      </div>
-    </div>
-  `);
-}
+const root = () => $('root');
+const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
 
 function speak(text, rate = 0.75) {
   if ('speechSynthesis' in window) {
@@ -561,216 +1066,335 @@ function speak(text, rate = 0.75) {
   }
 }
 
-function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
-
-function updateHeader() {
-  $('score').textContent = score;
-  $('lives').textContent = lives;
-  const total = testQueue.length;
-  $('progress').style.width = total ? (testIndex / total * 100) + '%' : '0%';
+function setLang(l) {
+  lang = l;
+  localStorage.setItem('lang', l);
+  $('lang-mn').classList.toggle('active', l === 'mn');
+  $('lang-ko').classList.toggle('active', l === 'ko');
+  // re-render whatever is showing
+  if (currentScreen) currentScreen();
 }
 
-// ============ MENU ============
-function showMenu() {
-  phase = "menu";
-  $('header').classList.add('hidden');
-  $('next-btn').classList.add('hidden');
-  $('feedback').textContent = '';
-  $('title').textContent = t().chooseLevel;
-  $('game-area').innerHTML = `
-    <div class="level-grid">
-      ${levels.map((lv, i) => `
-        <button class="level-card ${i > unlockedLevel ? 'locked' : ''}" onclick="${i > unlockedLevel ? '' : `startLevel(${i})`}">
-          <span class="level-emoji">${i > unlockedLevel ? '🔒' : lv.emoji}</span>
-          ${t().levels[i]}
+let currentScreen = null;
+
+function getDailyWord() {
+  const today = new Date().toDateString();
+  if (state.lastDailyDate !== today || !state.dailyWord) {
+    const allWords = topics.flatMap(t => t.words);
+    state.dailyWord = allWords[Math.floor(Math.random() * allWords.length)];
+    state.lastDailyDate = today;
+    saveState();
+  }
+  return state.dailyWord;
+}
+
+// ============================================================
+// HOME SCREEN
+// ============================================================
+function showHome() {
+  currentScreen = showHome;
+  const wod = getDailyWord();
+  root().innerHTML = `
+    <div class="home">
+      <div class="mascot">🦊</div>
+      <h1 class="logo">WordPals</h1>
+      <div style="color:#475569;font-weight:600;margin-bottom:15px;">${t().tagline}</div>
+
+      <div class="word-of-day" onclick="speak('${wod.word}')">
+        <div class="wod-label">⭐ ${t().wordOfDay}</div>
+        <div class="wod-content">
+          <div class="wod-emoji">${wod.emoji}</div>
+          <div class="wod-text">
+            <div class="wod-word">${wod.word}</div>
+            <div class="wod-trans">${wod[lang]}</div>
+          </div>
+          <button class="wod-speaker" onclick="event.stopPropagation();speak('${wod.word}')">🔊</button>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-tile lessons" onclick="showTopics('lessons')">
+          <span class="tile-icon">📚</span>
+          ${t().lessons}
         </button>
-      `).join('')}
+        <button class="menu-tile games" onclick="showGamesMenu()">
+          <span class="tile-icon">🎮</span>
+          ${t().games}
+        </button>
+        <button class="menu-tile progress" onclick="showProgress()">
+          <span class="tile-icon">🏆</span>
+          ${t().progress}
+        </button>
+        <button class="menu-tile daily" onclick="showDaily()">
+          <span class="tile-icon">🌟</span>
+          ${t().daily}
+        </button>
+      </div>
     </div>
   `;
 }
 
-function startLevel(idx) {
-  currentLevel = idx;
-  showModeSelect();
+// ============================================================
+// TOPIC SELECT
+// ============================================================
+let topicTarget = 'lessons'; // 'lessons' | 'memory' | 'speed' | 'match'
+
+function showTopics(target) {
+  topicTarget = target;
+  currentScreen = () => showTopics(target);
+  root().innerHTML = `
+    <div class="screen">
+      <div class="screen-header">
+        <button class="icon-btn" onclick="showHome()">🏠</button>
+        <div class="screen-title">${t().chooseTopic}</div>
+        <div style="width:42px"></div>
+      </div>
+      <div class="topic-grid">
+        ${topics.map(tp => {
+          const prog = state.topicProgress[tp.id] || {};
+          const learned = prog.learned || 0;
+          return `
+            <button class="topic-card" onclick="onTopicSelect('${tp.id}')">
+              <span class="topic-emoji">${tp.emoji}</span>
+              ${tp.name[lang]}
+              <span class="topic-progress">${learned}/${tp.words.length}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
 }
 
+let currentTopic = null;
+function onTopicSelect(topicId) {
+  currentTopic = topics.find(t => t.id === topicId);
+  if (topicTarget === 'lessons') showModeSelect();
+  else if (topicTarget === 'memory') startMemoryGame();
+  else if (topicTarget === 'speed') startSpeedGame();
+  else if (topicTarget === 'match') startMatchGame();
+}
+
+// ============================================================
+// MODE SELECT (Learn / Test)
+// ============================================================
 function showModeSelect() {
-  phase = "mode";
-  $('header').classList.add('hidden');
-  $('next-btn').classList.add('hidden');
-  $('feedback').textContent = '';
-  $('title').textContent = levels[currentLevel].emoji + ' ' + t().levels[currentLevel];
-  $('game-area').innerHTML = `
-    <div class="mode-grid">
-      <button class="mode-card" onclick="beginTeach()">
-        <span class="mode-emoji">📚</span>
-        <div>${t().learn}
-          <span class="mode-desc">${t().learnDesc}</span>
-        </div>
-      </button>
-      <button class="mode-card test" onclick="beginTest()">
-        <span class="mode-emoji">📝</span>
-        <div>${t().test}
-          <span class="mode-desc">${t().testDesc}</span>
-        </div>
-      </button>
-    </div>
-    <button class="back-btn" onclick="showMenu()">${t().back}</button>
-  `;
-}
-
-function beginTeach() {
-  teachIndex = 0;
-  score = 0;
-  lives = 3;
-  $('header').classList.remove('hidden');
-  startTeach();
-}
-
-function beginTest() {
-  score = 0;
-  lives = 3;
-  $('header').classList.remove('hidden');
-  startTest();
-}
-
-// ============ TEACH PHASE ============
-function showTeachDone() {
-  $('progress').style.width = '50%';
-  $('next-btn').classList.add('hidden');
-  $('feedback').textContent = '';
-  $('game-area').innerHTML = `
-    <div class="end-screen">
-      <div class="trophy">🎓</div>
-      <h2>${t().learnedWell}</h2>
-      <div style="font-size:18px;color:#636e72;margin:15px;">${t().takeTestNow}</div>
-      <button class="next-btn" onclick="beginTest()">${t().takeTestBtn}</button>
-      <button class="next-btn yellow" onclick="beginTeach()">${t().learnAgain}</button>
-      <button class="next-btn yellow" onclick="showMenu()">${t().menu}</button>
+  currentScreen = showModeSelect;
+  root().innerHTML = `
+    <div class="screen">
+      <div class="screen-header">
+        <button class="icon-btn" onclick="showTopics('lessons')">←</button>
+        <div class="screen-title">${currentTopic.emoji} ${currentTopic.name[lang]}</div>
+        <div style="width:42px"></div>
+      </div>
+      <div class="mode-grid">
+        <button class="mode-card learn" onclick="startTeach()">
+          <span class="mode-icon">📚</span>
+          <div>${t().learn}<span class="mode-desc">${t().learnDesc}</span></div>
+        </button>
+        <button class="mode-card test" onclick="startTest()">
+          <span class="mode-icon">📝</span>
+          <div>${t().test}<span class="mode-desc">${t().testDesc}</span></div>
+        </button>
+      </div>
     </div>
   `;
 }
+
+// ============================================================
+// TEACH PHASE
+// ============================================================
+let teachIndex = 0;
 
 function startTeach() {
-  phase = "teach";
-  $('title').textContent = t().levels[currentLevel];
+  teachIndex = 0;
   showTeachCard();
 }
 
 function showTeachCard() {
-  const words = levels[currentLevel].words;
+  currentScreen = showTeachCard;
+  const words = currentTopic.words;
   if (teachIndex >= words.length) {
     showTeachDone();
     return;
   }
   const w = words[teachIndex];
-  $('feedback').textContent = '';
-  $('next-btn').classList.add('hidden');
-  $('progress').style.width = (teachIndex / words.length * 50) + '%';
 
-  $('game-area').innerHTML = `
-    <div class="phase-label">${t().learnLabel} ${teachIndex + 1}/${words.length}</div>
-    <div class="teach-card">
-      <div class="teach-emoji">${w.emoji}</div>
-      <div class="teach-word">${w.word}</div>
-      <div class="teach-mn">= ${w[lang]}</div>
-      <button class="speaker-btn" onclick="speak('${w.word}')">🔊</button>
+  // Mark as learned
+  state.learnedWords[w.word] = true;
+  if (!state.topicProgress[currentTopic.id]) state.topicProgress[currentTopic.id] = {};
+  const prog = state.topicProgress[currentTopic.id];
+  prog.learned = Math.max(prog.learned || 0, teachIndex + 1);
+  saveState();
+
+  root().innerHTML = `
+    <div class="screen">
+      <div class="screen-header">
+        <button class="icon-btn" onclick="confirmHome()">🏠</button>
+        <div class="progress-bar"><div class="progress-fill" style="width:${(teachIndex+1)/words.length*50}%"></div></div>
+      </div>
+      <div class="teach-card">
+        <div class="phase-label">📚 ${t().learnLabel} ${teachIndex+1}/${words.length}</div>
+        <div class="teach-emoji">${w.emoji}</div>
+        <div class="teach-word">${w.word}</div>
+        <div class="teach-mn">= ${w[lang]}</div>
+        <button class="speaker-btn" onclick="speak('${w.word}')">🔊</button>
+        <div style="margin-top:18px;">
+          <button class="btn" onclick="teachIndex++;showTeachCard()">${teachIndex === words.length-1 ? t().takeTest : t().next + ' ➡️'}</button>
+        </div>
+      </div>
     </div>
   `;
   speak(w.word);
   setTimeout(() => speak(w.word), 1200);
-
-  $('next-btn').classList.remove('hidden');
-  $('next-btn').textContent = teachIndex === words.length - 1 ? t().takeTest : t().next;
-  $('next-btn').onclick = () => { teachIndex++; showTeachCard(); };
 }
 
-// ============ TEST PHASE ============
+function showTeachDone() {
+  currentScreen = showTeachDone;
+  root().innerHTML = `
+    <div class="screen">
+      <div class="end-screen">
+        <div class="trophy">🎓</div>
+        <div class="end-title">${t().learnedWell}</div>
+        <div style="font-size:18px;color:#64748b;margin:15px;">${t().takeTestNow}</div>
+        <button class="btn" onclick="startTest()">${t().takeTestBtn}</button>
+        <br>
+        <button class="btn yellow" onclick="startTeach()">${t().learnAgain}</button>
+        <button class="btn yellow" onclick="showHome()">${t().menu}</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// TEST PHASE
+// ============================================================
+let testQueue = [];
+let testIndex = 0;
+let testScore = 0;
+let testLives = 3;
+let currentWord = null;
+let currentAnswer = '';
+let hintUsed = false;
+let placedLetters = [];
+
 function startTest() {
-  phase = "test";
-  testIndex = 0;
-  // Each word tested in 3 ways
-  const words = levels[currentLevel].words;
   testQueue = [];
-  words.forEach(w => {
-    [0, 1, 2].forEach(t => testQueue.push({ word: w, type: t }));
+  currentTopic.words.forEach(w => {
+    [0, 1, 2].forEach(type => testQueue.push({ word: w, type }));
   });
   testQueue = shuffle(testQueue);
+  testIndex = 0;
+  testScore = 0;
+  testLives = 3;
   nextTest();
 }
 
 function nextTest() {
-  $('feedback').textContent = '';
-  $('next-btn').classList.add('hidden');
   hintUsed = false;
-  updateHeader();
-
-  if (lives <= 0) { showEnd(false); return; }
-  if (testIndex >= testQueue.length) { showEnd(true); return; }
+  placedLetters = [];
+  if (testLives <= 0) { showTestEnd(false); return; }
+  if (testIndex >= testQueue.length) { showTestEnd(true); return; }
 
   const item = testQueue[testIndex];
   currentWord = item.word;
   currentAnswer = currentWord.word;
 
-  if (item.type === 0) showEmojiToWord();
-  else if (item.type === 1) showWordToEmoji();
-  else showLetterScramble();
+  if (item.type === 0) renderEmojiToWord();
+  else if (item.type === 1) renderWordToEmoji();
+  else renderLetterScramble();
 }
 
-function showEmojiToWord() {
-  const allWords = levels[currentLevel].words;
-  const wrongs = shuffle(allWords.filter(w => w.word !== currentWord.word)).slice(0, 3);
-  const options = shuffle([currentWord, ...wrongs]);
-  $('game-area').innerHTML = `
-    <div class="phase-label test">${t().testLabel} ${testIndex + 1}/${testQueue.length}</div>
-    <div class="question">${t().whatIs}</div>
-    <div class="big-emoji">${currentWord.emoji}</div>
-    <div class="options">
-      ${options.map(o => `<button class="option-btn" onclick="checkAnswer('${o.word}', this)">${o.word}</button>`).join('')}
+function testHeader() {
+  return `
+    <div class="screen-header">
+      <button class="icon-btn" onclick="confirmHome()">🏠</button>
+      <div class="progress-bar"><div class="progress-fill" style="width:${testIndex/testQueue.length*100}%"></div></div>
+      <div class="pill">❤️ ${testLives}</div>
     </div>
-    <div class="hint-text" id="hint-text"></div>
-    <button class="hint-btn" id="hint-btn" onclick="useHint()">${t().hint}</button>
   `;
 }
 
-function showWordToEmoji() {
-  const allWords = levels[currentLevel].words;
-  const wrongs = shuffle(allWords.filter(w => w.word !== currentWord.word)).slice(0, 3);
+function renderEmojiToWord() {
+  currentScreen = renderEmojiToWord;
+  const wrongs = shuffle(currentTopic.words.filter(w => w.word !== currentWord.word)).slice(0, 3);
   const options = shuffle([currentWord, ...wrongs]);
-  $('game-area').innerHTML = `
-    <div class="phase-label test">${t().testLabel} ${testIndex + 1}/${testQueue.length}</div>
-    <div class="question">${t().listenChoose}</div>
-    <div class="word-display" onclick="speak('${currentWord.word}')">${currentWord.word} 🔊</div>
-    <div class="options">
-      ${options.map(o => `<button class="option-btn emoji-option" onclick="checkAnswer('${o.word}', this)">${o.emoji}</button>`).join('')}
+  root().innerHTML = `
+    <div class="screen">
+      ${testHeader()}
+      <div class="phase-label test" style="display:block;margin:0 auto;width:fit-content;">📝 ${t().testLabel} ${testIndex+1}/${testQueue.length}</div>
+      <div class="question">${t().whatIs}</div>
+      <div class="big-emoji">${currentWord.emoji}</div>
+      <div class="options">
+        ${options.map(o => `<button class="option-btn" onclick="checkAnswer('${o.word}', this)">${o.word}</button>`).join('')}
+      </div>
+      <div class="hint-text" id="hint-text"></div>
+      <div style="text-align:center;">
+        <button class="hint-btn" id="hint-btn" onclick="useHint()">${t().hint}</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <div style="text-align:center;">
+        <button class="btn hidden" id="next-btn" onclick="testIndex++;nextTest()">${t().next} ➡️</button>
+      </div>
     </div>
-    <div class="hint-text" id="hint-text"></div>
-    <button class="hint-btn" id="hint-btn" onclick="useHint()">${t().hint}</button>
+  `;
+}
+
+function renderWordToEmoji() {
+  currentScreen = renderWordToEmoji;
+  const wrongs = shuffle(currentTopic.words.filter(w => w.word !== currentWord.word)).slice(0, 3);
+  const options = shuffle([currentWord, ...wrongs]);
+  root().innerHTML = `
+    <div class="screen">
+      ${testHeader()}
+      <div class="phase-label test" style="display:block;margin:0 auto;width:fit-content;">📝 ${t().testLabel} ${testIndex+1}/${testQueue.length}</div>
+      <div class="question">${t().listenChoose}</div>
+      <div class="word-display" onclick="speak('${currentWord.word}')">${currentWord.word} 🔊</div>
+      <div class="options">
+        ${options.map(o => `<button class="option-btn emoji-option" onclick="checkAnswer('${o.word}', this)">${o.emoji}</button>`).join('')}
+      </div>
+      <div class="hint-text" id="hint-text"></div>
+      <div style="text-align:center;">
+        <button class="hint-btn" id="hint-btn" onclick="useHint()">${t().hint}</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <div style="text-align:center;">
+        <button class="btn hidden" id="next-btn" onclick="testIndex++;nextTest()">${t().next} ➡️</button>
+      </div>
+    </div>
   `;
   speak(currentWord.word);
 }
 
-let placedLetters = [];
-function showLetterScramble() {
-  placedLetters = [];
+function renderLetterScramble() {
+  currentScreen = renderLetterScramble;
   const letters = currentWord.word.split('');
-  const extras = ['A','E','I','O','S','T','N'].filter(l => !currentWord.word.includes(l));
-  letters.push(...shuffle(extras).slice(0, 2));
+  const extras = ['A','E','I','O','S','T','N','R'].filter(l => !currentWord.word.includes(l));
+  letters.push(...shuffle(extras).slice(0, Math.min(2, 7-letters.length)));
   const finalLetters = shuffle(letters);
 
-  $('game-area').innerHTML = `
-    <div class="phase-label test">${t().testLabel} ${testIndex + 1}/${testQueue.length}</div>
-    <div class="question">${t().arrangeLetters}</div>
-    <div class="big-emoji">${currentWord.emoji}</div>
-    <div class="letter-slots">
-      ${currentWord.word.split('').map((_, i) => `<div class="slot" id="slot-${i}"></div>`).join('')}
+  root().innerHTML = `
+    <div class="screen">
+      ${testHeader()}
+      <div class="phase-label test" style="display:block;margin:0 auto;width:fit-content;">📝 ${t().testLabel} ${testIndex+1}/${testQueue.length}</div>
+      <div class="question">${t().arrangeLetters}</div>
+      <div class="big-emoji">${currentWord.emoji}</div>
+      <div class="letter-slots">
+        ${currentWord.word.split('').map((_, i) => `<div class="slot" id="slot-${i}"></div>`).join('')}
+      </div>
+      <div class="letters">
+        ${finalLetters.map((l, i) => `<button class="letter-btn" id="letter-${i}" onclick="placeLetter('${l}', ${i})">${l}</button>`).join('')}
+      </div>
+      <div style="text-align:center;">
+        <button class="btn yellow" onclick="resetSlots()">${t().clear}</button>
+        <button class="hint-btn" id="hint-btn" onclick="useHint()">${t().hint}</button>
+      </div>
+      <div class="hint-text" id="hint-text"></div>
+      <div class="feedback" id="feedback"></div>
+      <div style="text-align:center;">
+        <button class="btn hidden" id="next-btn" onclick="testIndex++;nextTest()">${t().next} ➡️</button>
+      </div>
     </div>
-    <div class="letters">
-      ${finalLetters.map((l, i) => `<button class="letter-btn" id="letter-${i}" onclick="placeLetter('${l}', ${i})">${l}</button>`).join('')}
-    </div>
-    <button class="next-btn yellow" onclick="resetSlots()">${t().clear}</button>
-    <div class="hint-text" id="hint-text"></div>
-    <button class="hint-btn" id="hint-btn" onclick="useHint()">${t().hint}</button>
   `;
 }
 
@@ -798,53 +1422,456 @@ function resetSlots() {
   });
 }
 
+function useHint() {
+  if (hintUsed || testLives <= 1) return;
+  hintUsed = true;
+  testLives--;
+  const item = testQueue[testIndex];
+  // Re-render header to update hearts
+  const header = document.querySelector('.screen-header');
+  if (header) header.outerHTML = testHeader();
+  $('hint-btn').disabled = true;
+
+  if (item.type === 0) {
+    $('hint-text').textContent = `🔤 "${currentAnswer[0]}..." (${currentWord[lang]})`;
+  } else if (item.type === 1) {
+    $('hint-text').textContent = `📖 ${currentWord[lang]}`;
+  } else {
+    const nextIdx = placedLetters.length;
+    if (nextIdx < currentAnswer.length) {
+      const needed = currentAnswer[nextIdx];
+      const btns = document.querySelectorAll('.letter-btn:not(.used)');
+      for (const b of btns) {
+        if (b.textContent === needed) { b.click(); break; }
+      }
+    }
+    $('hint-text').textContent = `🔤 ${currentWord[lang]}`;
+  }
+}
+
 function checkAnswer(answer, btn) {
   const correct = answer === currentAnswer;
   document.querySelectorAll('.option-btn, .letter-btn').forEach(b => b.style.pointerEvents = 'none');
 
   if (correct) {
-    score += 10;
+    testScore += 10;
+    state.totalScore += 10;
     $('feedback').textContent = t().correct;
-    $('feedback').style.color = '#00b894';
+    $('feedback').style.color = '#15803d';
     if (btn) btn.classList.add('correct');
     speak(currentWord.word);
   } else {
-    lives--;
+    testLives--;
     $('feedback').textContent = `❌ ${t().correctAns} ${currentAnswer} (${currentWord[lang]})`;
-    $('feedback').style.color = '#d63031';
+    $('feedback').style.color = '#b91c1c';
     if (btn) btn.classList.add('wrong');
     speak(currentAnswer);
   }
-  updateHeader();
-  testIndex++;
+  saveState();
   $('next-btn').classList.remove('hidden');
-  $('next-btn').textContent = t().next;
-  $('next-btn').onclick = nextTest;
 }
 
-// ============ END SCREEN ============
-function showEnd(won) {
-  phase = "end";
-  if (won && currentLevel === unlockedLevel && unlockedLevel < levels.length - 1) {
-    unlockedLevel++;
-  }
-  $('title').textContent = won ? '🏆 ' + t().youDidIt : '💪 ' + t().tryAgain;
-  $('game-area').innerHTML = `
-    <div class="end-screen">
-      <div class="trophy">${won ? '🏆' : '💪'}</div>
-      <h2>${won ? t().youDidIt : t().tryAgain}</h2>
-      <div style="font-size:24px;margin:20px 0;">⭐ ${score} ${t().points}</div>
-      ${won && currentLevel < levels.length - 1 ? `<div style="font-size:18px;color:#00b894;margin:10px;">${t().newLevel}</div>` : ''}
-      <button class="next-btn" onclick="beginTest()">${t().retryTest}</button>
-      <button class="next-btn yellow" onclick="showMenu()">${t().menu}</button>
+function showTestEnd(won) {
+  currentScreen = () => showTestEnd(won);
+  // save best score
+  const prog = state.topicProgress[currentTopic.id] || {};
+  prog.bestScore = Math.max(prog.bestScore || 0, testScore);
+  prog.tested = (prog.tested || 0) + 1;
+  state.topicProgress[currentTopic.id] = prog;
+  saveState();
+
+  // Star rating
+  const maxScore = testQueue.length * 10;
+  const ratio = testScore / maxScore;
+  const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : ratio >= 0.3 ? 1 : 0;
+
+  root().innerHTML = `
+    <div class="screen">
+      <div class="end-screen">
+        <div class="trophy">${won ? '🏆' : '💪'}</div>
+        <div class="end-title">${won ? t().youDidIt : t().tryAgain}</div>
+        <div class="stars-earned">
+          ${[1,2,3].map(i => `<span class="star ${i > stars ? 'empty' : ''}">⭐</span>`).join('')}
+        </div>
+        <div style="font-size:22px;font-weight:700;color:var(--orange);margin:10px 0;">+${testScore} ${t().points}</div>
+        <button class="btn" onclick="startTest()">${t().retry}</button>
+        <button class="btn yellow" onclick="showHome()">${t().menu}</button>
+      </div>
     </div>
   `;
-  $('feedback').textContent = '';
-  $('next-btn').classList.add('hidden');
 }
 
+// ============================================================
+// GAMES MENU
+// ============================================================
+function showGamesMenu() {
+  currentScreen = showGamesMenu;
+  root().innerHTML = `
+    <div class="screen">
+      <div class="screen-header">
+        <button class="icon-btn" onclick="showHome()">🏠</button>
+        <div class="screen-title">${t().chooseGame}</div>
+        <div style="width:42px"></div>
+      </div>
+      <div class="games-list">
+        <button class="game-card memory" onclick="showTopics('memory')">
+          <span class="gc-emoji">🃏</span>
+          <div><div class="gc-title">${t().memoryGame}</div><div class="gc-desc">${t().memoryDesc}</div></div>
+        </button>
+        <button class="game-card speed" onclick="showTopics('speed')">
+          <span class="gc-emoji">⚡</span>
+          <div><div class="gc-title">${t().speedGame}</div><div class="gc-desc">${t().speedDesc}</div></div>
+        </button>
+        <button class="game-card match" onclick="showTopics('match')">
+          <span class="gc-emoji">🔗</span>
+          <div><div class="gc-title">${t().matchGame}</div><div class="gc-desc">${t().matchDesc}</div></div>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// MEMORY GAME (Concentration)
+// ============================================================
+let memoryCards = [];
+let memoryFlipped = [];
+let memoryMatched = 0;
+let memoryMoves = 0;
+
+function startMemoryGame() {
+  // Take 6 random words from the topic
+  const selected = shuffle(currentTopic.words).slice(0, 6);
+  memoryCards = shuffle([
+    ...selected.map(w => ({ ...w, type: 'word', id: w.word })),
+    ...selected.map(w => ({ ...w, type: 'emoji', id: w.word })),
+  ]);
+  memoryFlipped = [];
+  memoryMatched = 0;
+  memoryMoves = 0;
+  renderMemory();
+}
+
+function renderMemory() {
+  currentScreen = renderMemory;
+  root().innerHTML = `
+    <div class="screen">
+      <div class="screen-header">
+        <button class="icon-btn" onclick="showGamesMenu()">←</button>
+        <div class="screen-title">🃏 ${t().memoryGame}</div>
+        <div class="pill">🎯 ${memoryMoves}</div>
+      </div>
+      <div class="memory-grid">
+        ${memoryCards.map((c, i) => {
+          const flipped = c.matched || memoryFlipped.includes(i);
+          return `
+            <button class="memory-card ${flipped ? 'flipped' : ''} ${c.matched ? 'matched' : ''}" onclick="flipMemory(${i})">
+              ${flipped ? (c.type === 'emoji' ? `<span class="mem-emoji">${c.emoji}</span>` : `<span class="mem-word">${c.word}</span>`) : '?'}
+            </button>
+          `;
+        }).join('')}
+      </div>
+      ${memoryMatched === memoryCards.length/2 ? `
+        <div class="end-screen">
+          <div class="trophy" style="font-size:80px;">🏆</div>
+          <div class="end-title">${t().youDidIt}</div>
+          <div style="margin:10px;">${memoryMoves} 🎯</div>
+          <button class="btn" onclick="startMemoryGame()">${t().retry}</button>
+          <button class="btn yellow" onclick="showGamesMenu()">${t().menu}</button>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function flipMemory(i) {
+  if (memoryFlipped.includes(i) || memoryCards[i].matched) return;
+  if (memoryFlipped.length >= 2) return;
+  memoryFlipped.push(i);
+  if (memoryCards[i].type === 'word') speak(memoryCards[i].word);
+
+  if (memoryFlipped.length === 2) {
+    memoryMoves++;
+    const [a, b] = memoryFlipped;
+    if (memoryCards[a].id === memoryCards[b].id) {
+      memoryCards[a].matched = true;
+      memoryCards[b].matched = true;
+      memoryMatched++;
+      memoryFlipped = [];
+      state.totalScore += 5;
+      saveState();
+      renderMemory();
+    } else {
+      renderMemory();
+      setTimeout(() => { memoryFlipped = []; renderMemory(); }, 1000);
+      return;
+    }
+  }
+  renderMemory();
+}
+
+// ============================================================
+// SPEED GAME
+// ============================================================
+let speedScore = 0;
+let speedRound = 0;
+let speedTimer = null;
+let speedTimeLeft = 0;
+
+function startSpeedGame() {
+  speedScore = 0;
+  speedRound = 0;
+  nextSpeedRound();
+}
+
+function nextSpeedRound() {
+  if (speedRound >= 10) { showSpeedEnd(); return; }
+  speedRound++;
+  speedTimeLeft = 100;
+  currentWord = currentTopic.words[Math.floor(Math.random() * currentTopic.words.length)];
+  const wrongs = shuffle(currentTopic.words.filter(w => w.word !== currentWord.word)).slice(0, 3);
+  const options = shuffle([currentWord, ...wrongs]);
+
+  currentScreen = nextSpeedRound;
+  root().innerHTML = `
+    <div class="screen">
+      <div class="screen-header">
+        <button class="icon-btn" onclick="stopSpeed();showGamesMenu()">←</button>
+        <div class="screen-title">⚡ ${speedRound}/10</div>
+        <div class="pill">⭐ ${speedScore}</div>
+      </div>
+      <div class="speed-display">
+        <div class="speed-emoji-big">${currentWord.emoji}</div>
+        <div class="speed-timer"><div class="speed-timer-fill" id="timer-fill" style="width:100%"></div></div>
+      </div>
+      <div class="options">
+        ${options.map(o => `<button class="option-btn" onclick="speedAnswer('${o.word}')">${o.word}</button>`).join('')}
+      </div>
+    </div>
+  `;
+  speak(currentWord.word);
+
+  if (speedTimer) clearInterval(speedTimer);
+  speedTimer = setInterval(() => {
+    speedTimeLeft -= 2;
+    const fill = $('timer-fill');
+    if (fill) fill.style.width = speedTimeLeft + '%';
+    if (speedTimeLeft <= 0) {
+      clearInterval(speedTimer);
+      speedAnswer(null);
+    }
+  }, 100);
+}
+
+function stopSpeed() { if (speedTimer) clearInterval(speedTimer); }
+
+function speedAnswer(answer) {
+  stopSpeed();
+  if (answer === currentWord.word) {
+    const bonus = Math.floor(speedTimeLeft / 10);
+    speedScore += 10 + bonus;
+    state.totalScore += 10 + bonus;
+    saveState();
+  }
+  setTimeout(nextSpeedRound, 400);
+}
+
+function showSpeedEnd() {
+  root().innerHTML = `
+    <div class="screen">
+      <div class="end-screen">
+        <div class="trophy">⚡</div>
+        <div class="end-title">${t().youDidIt}</div>
+        <div style="font-size:24px;font-weight:700;color:var(--orange);margin:15px 0;">+${speedScore} ${t().points}</div>
+        <button class="btn" onclick="startSpeedGame()">${t().retry}</button>
+        <button class="btn yellow" onclick="showGamesMenu()">${t().menu}</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// MATCH GAME (drag-free, tap to connect)
+// ============================================================
+let matchPairs = [];
+let matchSelected = null;
+let matchDone = 0;
+
+function startMatchGame() {
+  const selected = shuffle(currentTopic.words).slice(0, 5);
+  matchPairs = {
+    words: shuffle(selected.map(w => ({ ...w, key: w.word + '_w' }))),
+    emojis: shuffle(selected.map(w => ({ ...w, key: w.word + '_e' }))),
+  };
+  matchSelected = null;
+  matchDone = 0;
+  renderMatch();
+}
+
+function renderMatch() {
+  currentScreen = renderMatch;
+  root().innerHTML = `
+    <div class="screen">
+      <div class="screen-header">
+        <button class="icon-btn" onclick="showGamesMenu()">←</button>
+        <div class="screen-title">🔗 ${t().matchGame}</div>
+        <div class="pill">${matchDone}/5</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${matchPairs.words.map(w => `
+            <button class="option-btn ${w.matched ? 'correct' : ''} ${matchSelected?.key === w.key ? 'wrong' : ''}"
+              style="min-height:60px;font-size:18px;${w.matched ? 'pointer-events:none;' : ''}"
+              onclick="matchTap('${w.word}', '${w.key}', 'word')">${w.word}</button>
+          `).join('')}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${matchPairs.emojis.map(w => `
+            <button class="option-btn emoji-option ${w.matched ? 'correct' : ''} ${matchSelected?.key === w.key ? 'wrong' : ''}"
+              style="min-height:60px;${w.matched ? 'pointer-events:none;' : ''}"
+              onclick="matchTap('${w.word}', '${w.key}', 'emoji')">${w.emoji}</button>
+          `).join('')}
+        </div>
+      </div>
+      ${matchDone === 5 ? `
+        <div class="end-screen" style="margin-top:15px;">
+          <div class="trophy" style="font-size:70px;">🎉</div>
+          <div class="end-title">${t().youDidIt}</div>
+          <button class="btn" onclick="startMatchGame()">${t().retry}</button>
+          <button class="btn yellow" onclick="showGamesMenu()">${t().menu}</button>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function matchTap(word, key, type) {
+  if (!matchSelected) {
+    matchSelected = { word, key, type };
+    if (type === 'word') speak(word);
+    renderMatch();
+    return;
+  }
+  if (matchSelected.key === key) { matchSelected = null; renderMatch(); return; }
+  if (matchSelected.type === type) { matchSelected = { word, key, type }; renderMatch(); return; }
+  // Check match
+  if (matchSelected.word === word) {
+    matchPairs.words.find(w => w.word === word).matched = true;
+    matchPairs.emojis.find(w => w.word === word).matched = true;
+    matchDone++;
+    state.totalScore += 5;
+    saveState();
+    speak(word);
+  }
+  matchSelected = null;
+  renderMatch();
+}
+
+// ============================================================
+// PROGRESS SCREEN
+// ============================================================
+function showProgress() {
+  currentScreen = showProgress;
+  const totalLearned = Object.keys(state.learnedWords).length;
+  const totalWords = topics.reduce((s, t) => s + t.words.length, 0);
+  const completedLevels = Object.values(state.topicProgress).filter(p => p.bestScore >= 200).length;
+
+  root().innerHTML = `
+    <div class="screen">
+      <div class="screen-header">
+        <button class="icon-btn" onclick="showHome()">🏠</button>
+        <div class="screen-title">🏆 ${t().progress}</div>
+        <div style="width:42px"></div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-emoji">⭐</div>
+          <div class="stat-num">${state.totalScore}</div>
+          <div class="stat-label">${t().totalStars}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-emoji">📖</div>
+          <div class="stat-num">${totalLearned}/${totalWords}</div>
+          <div class="stat-label">${t().wordsLearned}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-emoji">🏅</div>
+          <div class="stat-num">${completedLevels}</div>
+          <div class="stat-label">${t().levelsDone}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-emoji">🔥</div>
+          <div class="stat-num">${topics.length}</div>
+          <div class="stat-label">${t().chooseTopic.replace('!','')}</div>
+        </div>
+      </div>
+      <div style="font-weight:700;color:#475569;margin:15px 0 8px;">${t().progressByTopic}</div>
+      <div class="topic-progress-list">
+        ${topics.map(tp => {
+          const prog = state.topicProgress[tp.id] || {};
+          const learned = prog.learned || 0;
+          return `
+            <div class="topic-row">
+              <span class="row-emoji">${tp.emoji}</span>
+              <span class="row-name">${tp.name[lang]}</span>
+              <div class="progress-bar" style="max-width:100px;"><div class="progress-fill" style="width:${learned/tp.words.length*100}%"></div></div>
+              <span class="row-count">${learned}/${tp.words.length}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// DAILY WORD SCREEN
+// ============================================================
+function showDaily() {
+  currentScreen = showDaily;
+  const w = getDailyWord();
+  root().innerHTML = `
+    <div class="screen">
+      <div class="screen-header">
+        <button class="icon-btn" onclick="showHome()">🏠</button>
+        <div class="screen-title">🌟 ${t().wordOfDay}</div>
+        <div style="width:42px"></div>
+      </div>
+      <div class="teach-card" onclick="speak('${w.word}')">
+        <div class="teach-emoji">${w.emoji}</div>
+        <div class="teach-word">${w.word}</div>
+        <div class="teach-mn">= ${w[lang]}</div>
+        <button class="speaker-btn" onclick="event.stopPropagation();speak('${w.word}')">🔊</button>
+        <div style="margin-top:20px;color:#64748b;font-size:14px;">📅 ${new Date().toLocaleDateString()}</div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function confirmHome() {
+  const div = document.createElement('div');
+  div.innerHTML = `
+    <div class="modal-bg" id="modal">
+      <div class="modal">
+        <h3>${t().backToMenu}</h3>
+        <div style="font-size:13px;color:#64748b;margin-bottom:15px;">${t().progressLost}</div>
+        <button class="btn" onclick="document.getElementById('modal').remove(); showHome();">${t().yes}</button>
+        <button class="btn yellow" onclick="document.getElementById('modal').remove();">${t().no}</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(div);
+}
+
+// ============================================================
+// INIT
+// ============================================================
 setLang(lang);
-showMenu();
+saveState();
+showHome();
 </script>
 </body>
 </html>
