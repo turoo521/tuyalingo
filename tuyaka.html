@@ -1,0 +1,850 @@
+# tuyalingo
+tuyagiin huuhded zoriulsan tuyalingo
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Англи Үг Сурцгаая! 🌟</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif; }
+  body {
+    background: linear-gradient(135deg, #ffeaa7, #fab1a0, #74b9ff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .game {
+    background: white;
+    border-radius: 30px;
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 20px;
+    background: #eee;
+    border-radius: 10px;
+    margin: 0 15px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00b894, #55efc4);
+    width: 0%;
+    transition: width 0.5s;
+  }
+  h1 { color: #6c5ce7; font-size: 22px; margin-bottom: 10px; }
+  .phase-label {
+    display: inline-block;
+    background: #6c5ce7;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .phase-label.test { background: #e17055; }
+
+  /* TEACH MODE */
+  .teach-card {
+    padding: 20px;
+  }
+  .teach-emoji {
+    font-size: 140px;
+    display: inline-block;
+    animation: float 2s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+  }
+  .teach-word {
+    font-size: 56px;
+    color: #e17055;
+    font-weight: bold;
+    margin: 15px 0;
+    letter-spacing: 3px;
+    animation: pop 0.6s;
+  }
+  .teach-mn {
+    font-size: 28px;
+    color: #6c5ce7;
+    margin: 10px 0;
+  }
+  @keyframes pop {
+    0% { transform: scale(0); }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .speaker-btn {
+    background: #fdcb6e;
+    border: none;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 32px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #e1b04a;
+    margin: 15px;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .speaker-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #e1b04a; }
+
+  .question { font-size: 22px; color: #2d3436; margin: 20px 0; min-height: 40px; }
+  .big-emoji { font-size: 100px; margin: 15px 0; }
+  .word-display {
+    font-size: 42px;
+    color: #e17055;
+    font-weight: bold;
+    margin: 15px 0;
+    cursor: pointer;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 15px 0;
+  }
+  .option-btn {
+    background: #74b9ff;
+    border: none;
+    padding: 18px;
+    border-radius: 18px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+    font-weight: bold;
+    min-height: 90px;
+    box-shadow: 0 5px 0 #0984e3;
+  }
+  .option-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #0984e3; }
+  .option-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #0984e3; }
+  .option-btn.correct { background: #00b894; box-shadow: 0 5px 0 #00896d; animation: bounce 0.5s; }
+  .option-btn.wrong { background: #d63031; box-shadow: 0 5px 0 #a02525; animation: shake 0.5s; }
+  .emoji-option { font-size: 50px; }
+
+  .letter-slots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .slot {
+    width: 45px;
+    height: 55px;
+    border: 3px dashed #74b9ff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2d3436;
+  }
+  .slot.filled { border-style: solid; background: #ffeaa7; }
+  .letters {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+  }
+  .letter-btn {
+    width: 48px;
+    height: 48px;
+    background: #fdcb6e;
+    border: none;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #e1b04a;
+  }
+  .letter-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #e1b04a; }
+  .letter-btn.used { opacity: 0.3; pointer-events: none; }
+
+  .feedback { font-size: 26px; margin: 12px 0; min-height: 35px; font-weight: bold; }
+  .next-btn {
+    background: #00b894;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 5px 0 #00896d;
+    margin: 8px;
+  }
+  .next-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #00896d; }
+  .next-btn.yellow { background: #fdcb6e; box-shadow: 0 5px 0 #e1b04a; color: #2d3436; }
+  .hidden { display: none; }
+
+  .home-btn {
+    background: #fd79a8;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #c44569;
+  }
+  .home-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #c44569; }
+
+  .hint-btn {
+    background: #a29bfe;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 18px;
+    font-size: 18px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #6c5ce7;
+    margin: 10px 5px;
+  }
+  .hint-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #6c5ce7; }
+  .hint-btn:disabled { opacity: 0.4; pointer-events: none; }
+
+  .hint-text {
+    font-size: 22px;
+    color: #6c5ce7;
+    font-weight: bold;
+    margin: 10px 0;
+    min-height: 30px;
+    animation: pop 0.4s;
+  }
+
+  .modal-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+  .modal {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    max-width: 320px;
+  }
+  .modal h3 { color: #2d3436; margin-bottom: 20px; font-size: 22px; }
+
+  @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+  .end-screen { padding: 20px; }
+  .end-screen h2 { color: #6c5ce7; font-size: 30px; margin-bottom: 15px; }
+  .trophy { font-size: 110px; animation: bounce 1s infinite; }
+
+  /* Level select */
+  .level-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+  }
+  .level-card {
+    background: #74b9ff;
+    border: none;
+    padding: 20px;
+    border-radius: 20px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #0984e3;
+  }
+  .level-card.locked {
+    background: #b2bec3;
+    box-shadow: 0 5px 0 #636e72;
+    cursor: not-allowed;
+  }
+  .level-card:not(.locked):active { transform: translateY(2px); box-shadow: 0 2px 0 #0984e3; }
+  .level-emoji { font-size: 40px; display: block; margin-bottom: 5px; }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin: 25px 0;
+  }
+  .mode-card {
+    background: #74b9ff;
+    border: none;
+    padding: 25px;
+    border-radius: 20px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #0984e3;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+  }
+  .mode-card.test { background: #e17055; box-shadow: 0 5px 0 #b8553d; }
+  .mode-card:active { transform: translateY(2px); box-shadow: 0 2px 0 #0984e3; }
+  .mode-card.test:active { box-shadow: 0 2px 0 #b8553d; }
+  .mode-card .mode-emoji { font-size: 50px; }
+  .mode-card .mode-desc { font-size: 14px; font-weight: normal; opacity: 0.9; display: block; margin-top: 4px; }
+
+  .back-btn {
+    background: #b2bec3;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 15px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #636e72;
+    margin-top: 10px;
+  }
+  .back-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #636e72; }
+
+  .lang-switch {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  .lang-switch button {
+    background: #dfe6e9;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #636e72;
+    box-shadow: 0 3px 0 #b2bec3;
+  }
+  .lang-switch button.active {
+    background: #6c5ce7;
+    color: white;
+    box-shadow: 0 3px 0 #4834d4;
+  }
+  .lang-switch button:active { transform: translateY(2px); box-shadow: 0 1px 0 #b2bec3; }
+</style>
+</head>
+<body>
+<div class="game">
+  <div class="lang-switch">
+    <button id="lang-mn" onclick="setLang('mn')">🇲🇳 МН</button>
+    <button id="lang-ko" onclick="setLang('ko')">🇰🇷 한국어</button>
+  </div>
+  <div class="header hidden" id="header">
+    <button class="home-btn" onclick="confirmHome()">🏠</button>
+    <div>⭐ <span id="score">0</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div>❤️ <span id="lives">3</span></div>
+  </div>
+  <h1 id="title">🌟 English Words! 🌟</h1>
+  <div id="game-area"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next-btn hidden" id="next-btn">➡️</button>
+</div>
+
+<script>
+const i18n = {
+  mn: {
+    title: "🌟 Англи Үг Сурцгаая! 🌟",
+    chooseLevel: "🌟 Түвшинээ сонго! 🌟",
+    learn: "Сурах",
+    learnDesc: "Шинэ үг танилцах, дуудлага сонсох",
+    test: "Шалгалт",
+    testDesc: "Сурснаа шалгаж, оноо цуглуул",
+    back: "← Буцах",
+    learnLabel: "📚 Сурах",
+    testLabel: "📝 Шалгалт",
+    whatIs: "Энэ юу вэ?",
+    listenChoose: "Сонсож сонго!",
+    arrangeLetters: "Үсгүүдийг эмхэл!",
+    correct: "🎉 Зөв!",
+    correctAns: "Зөв нь:",
+    next: "Дараагийнх ➡️",
+    takeTest: "✅ Шалгалт өгөх!",
+    clear: "🔄 Цэвэрлэх",
+    hint: "💡 Hint (-1 ❤️)",
+    youDidIt: "Чи дийлсэн!",
+    tryAgain: "Дахин оролдоё!",
+    points: "оноо",
+    newLevel: "🔓 Шинэ түвшин нээгдлээ!",
+    retryTest: "🔄 Дахин шалгах",
+    menu: "🏠 Цэс",
+    learnedWell: "Сайн сурлаа!",
+    takeTestNow: "Одоо шалгалт өгөх үү?",
+    takeTestBtn: "📝 Шалгалт өгөх",
+    learnAgain: "🔄 Дахин сурах",
+    backToMenu: "Цэс рүү буцах уу?",
+    progressLost: "Энэ түвшний ахиц алдагдана",
+    yes: "Тийм",
+    no: "Үгүй",
+    levels: ["Амьтад", "Өнгө & Байгаль", "Хоол", "Гэр бүл & Бие"]
+  },
+  ko: {
+    title: "🌟 영어 단어 배우기! 🌟",
+    chooseLevel: "🌟 레벨을 선택하세요! 🌟",
+    learn: "배우기",
+    learnDesc: "새 단어 익히고 발음 듣기",
+    test: "테스트",
+    testDesc: "배운 것을 확인하고 점수 모으기",
+    back: "← 뒤로",
+    learnLabel: "📚 배우기",
+    testLabel: "📝 테스트",
+    whatIs: "이것은 무엇일까요?",
+    listenChoose: "듣고 골라보세요!",
+    arrangeLetters: "글자를 맞춰보세요!",
+    correct: "🎉 정답!",
+    correctAns: "정답:",
+    next: "다음 ➡️",
+    takeTest: "✅ 테스트 보기!",
+    clear: "🔄 지우기",
+    hint: "💡 힌트 (-1 ❤️)",
+    youDidIt: "잘했어요!",
+    tryAgain: "다시 해봐요!",
+    points: "점",
+    newLevel: "🔓 새 레벨이 열렸어요!",
+    retryTest: "🔄 다시 테스트",
+    menu: "🏠 메뉴",
+    learnedWell: "잘 배웠어요!",
+    takeTestNow: "이제 테스트를 볼까요?",
+    takeTestBtn: "📝 테스트 보기",
+    learnAgain: "🔄 다시 배우기",
+    backToMenu: "메뉴로 돌아갈까요?",
+    progressLost: "이 레벨의 진행이 사라져요",
+    yes: "네",
+    no: "아니요",
+    levels: ["동물", "색깔 & 자연", "음식", "가족 & 몸"]
+  }
+};
+
+let lang = localStorage.getItem('lang') || 'mn';
+const t = () => i18n[lang];
+
+const levels = [
+  {
+    emoji: "🐱",
+    words: [
+      { word: "CAT", emoji: "🐱", mn: "муур", ko: "고양이" },
+      { word: "DOG", emoji: "🐶", mn: "нохой", ko: "개" },
+      { word: "PIG", emoji: "🐷", mn: "гахай", ko: "돼지" },
+      { word: "COW", emoji: "🐮", mn: "үнээ", ko: "소" },
+    ]
+  },
+  {
+    emoji: "🌈",
+    words: [
+      { word: "RED", emoji: "🔴", mn: "улаан", ko: "빨강" },
+      { word: "BLUE", emoji: "🔵", mn: "хөх", ko: "파랑" },
+      { word: "SUN", emoji: "☀️", mn: "нар", ko: "해" },
+      { word: "STAR", emoji: "⭐", mn: "од", ko: "별" },
+    ]
+  },
+  {
+    emoji: "🍎",
+    words: [
+      { word: "EGG", emoji: "🥚", mn: "өндөг", ko: "달걀" },
+      { word: "MILK", emoji: "🥛", mn: "сүү", ko: "우유" },
+      { word: "FISH", emoji: "🐟", mn: "загас", ko: "물고기" },
+      { word: "CAKE", emoji: "🍰", mn: "бялуу", ko: "케이크" },
+    ]
+  },
+  {
+    emoji: "👨‍👩‍👧",
+    words: [
+      { word: "MOM", emoji: "👩", mn: "ээж", ko: "엄마" },
+      { word: "DAD", emoji: "👨", mn: "аав", ko: "아빠" },
+      { word: "EYE", emoji: "👁️", mn: "нүд", ko: "눈" },
+      { word: "EAR", emoji: "👂", mn: "чих", ko: "귀" },
+    ]
+  },
+];
+
+let currentLevel = 0;
+let unlockedLevel = 0;
+let phase = "menu"; // menu, teach, test, end
+let teachIndex = 0;
+let testIndex = 0;
+let testQueue = [];
+let score = 0;
+let lives = 3;
+let currentWord = null;
+let currentAnswer = "";
+let hintUsed = false;
+
+const $ = id => document.getElementById(id);
+
+function useHint() {
+  if (hintUsed || lives <= 1) return;
+  hintUsed = true;
+  lives--;
+  updateHeader();
+  $('hint-btn').disabled = true;
+
+  const item = testQueue[testIndex];
+  if (item.type === 0) {
+    $('hint-text').textContent = `🔤 "${currentAnswer[0]}..." (${currentWord[lang]})`;
+  } else if (item.type === 1) {
+    $('hint-text').textContent = `📖 ${currentWord[lang]}`;
+  } else {
+    const nextIdx = placedLetters.length;
+    if (nextIdx < currentAnswer.length) {
+      const needed = currentAnswer[nextIdx];
+      const btns = document.querySelectorAll('.letter-btn:not(.used)');
+      for (const b of btns) {
+        if (b.textContent === needed) {
+          b.click();
+          break;
+        }
+      }
+    }
+    $('hint-text').textContent = `🔤 ${currentWord[lang]}`;
+  }
+}
+
+function setLang(l) {
+  lang = l;
+  localStorage.setItem('lang', l);
+  document.getElementById('lang-mn').classList.toggle('active', l === 'mn');
+  document.getElementById('lang-ko').classList.toggle('active', l === 'ko');
+  if (phase === 'menu') showMenu();
+  else if (phase === 'mode') showModeSelect();
+}
+
+function confirmHome() {
+  $('game-area').insertAdjacentHTML('beforeend', `
+    <div class="modal-bg" id="modal">
+      <div class="modal">
+        <h3>${t().backToMenu}</h3>
+        <div style="font-size:14px;color:#636e72;margin-bottom:15px;">${t().progressLost}</div>
+        <button class="next-btn" onclick="document.getElementById('modal').remove(); showMenu();">${t().yes}</button>
+        <button class="next-btn yellow" onclick="document.getElementById('modal').remove();">${t().no}</button>
+      </div>
+    </div>
+  `);
+}
+
+function speak(text, rate = 0.75) {
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = rate;
+    speechSynthesis.speak(u);
+  }
+}
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function updateHeader() {
+  $('score').textContent = score;
+  $('lives').textContent = lives;
+  const total = testQueue.length;
+  $('progress').style.width = total ? (testIndex / total * 100) + '%' : '0%';
+}
+
+// ============ MENU ============
+function showMenu() {
+  phase = "menu";
+  $('header').classList.add('hidden');
+  $('next-btn').classList.add('hidden');
+  $('feedback').textContent = '';
+  $('title').textContent = t().chooseLevel;
+  $('game-area').innerHTML = `
+    <div class="level-grid">
+      ${levels.map((lv, i) => `
+        <button class="level-card ${i > unlockedLevel ? 'locked' : ''}" onclick="${i > unlockedLevel ? '' : `startLevel(${i})`}">
+          <span class="level-emoji">${i > unlockedLevel ? '🔒' : lv.emoji}</span>
+          ${t().levels[i]}
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function startLevel(idx) {
+  currentLevel = idx;
+  showModeSelect();
+}
+
+function showModeSelect() {
+  phase = "mode";
+  $('header').classList.add('hidden');
+  $('next-btn').classList.add('hidden');
+  $('feedback').textContent = '';
+  $('title').textContent = levels[currentLevel].emoji + ' ' + t().levels[currentLevel];
+  $('game-area').innerHTML = `
+    <div class="mode-grid">
+      <button class="mode-card" onclick="beginTeach()">
+        <span class="mode-emoji">📚</span>
+        <div>${t().learn}
+          <span class="mode-desc">${t().learnDesc}</span>
+        </div>
+      </button>
+      <button class="mode-card test" onclick="beginTest()">
+        <span class="mode-emoji">📝</span>
+        <div>${t().test}
+          <span class="mode-desc">${t().testDesc}</span>
+        </div>
+      </button>
+    </div>
+    <button class="back-btn" onclick="showMenu()">${t().back}</button>
+  `;
+}
+
+function beginTeach() {
+  teachIndex = 0;
+  score = 0;
+  lives = 3;
+  $('header').classList.remove('hidden');
+  startTeach();
+}
+
+function beginTest() {
+  score = 0;
+  lives = 3;
+  $('header').classList.remove('hidden');
+  startTest();
+}
+
+// ============ TEACH PHASE ============
+function showTeachDone() {
+  $('progress').style.width = '50%';
+  $('next-btn').classList.add('hidden');
+  $('feedback').textContent = '';
+  $('game-area').innerHTML = `
+    <div class="end-screen">
+      <div class="trophy">🎓</div>
+      <h2>${t().learnedWell}</h2>
+      <div style="font-size:18px;color:#636e72;margin:15px;">${t().takeTestNow}</div>
+      <button class="next-btn" onclick="beginTest()">${t().takeTestBtn}</button>
+      <button class="next-btn yellow" onclick="beginTeach()">${t().learnAgain}</button>
+      <button class="next-btn yellow" onclick="showMenu()">${t().menu}</button>
+    </div>
+  `;
+}
+
+function startTeach() {
+  phase = "teach";
+  $('title').textContent = t().levels[currentLevel];
+  showTeachCard();
+}
+
+function showTeachCard() {
+  const words = levels[currentLevel].words;
+  if (teachIndex >= words.length) {
+    showTeachDone();
+    return;
+  }
+  const w = words[teachIndex];
+  $('feedback').textContent = '';
+  $('next-btn').classList.add('hidden');
+  $('progress').style.width = (teachIndex / words.length * 50) + '%';
+
+  $('game-area').innerHTML = `
+    <div class="phase-label">${t().learnLabel} ${teachIndex + 1}/${words.length}</div>
+    <div class="teach-card">
+      <div class="teach-emoji">${w.emoji}</div>
+      <div class="teach-word">${w.word}</div>
+      <div class="teach-mn">= ${w[lang]}</div>
+      <button class="speaker-btn" onclick="speak('${w.word}')">🔊</button>
+    </div>
+  `;
+  speak(w.word);
+  setTimeout(() => speak(w.word), 1200);
+
+  $('next-btn').classList.remove('hidden');
+  $('next-btn').textContent = teachIndex === words.length - 1 ? t().takeTest : t().next;
+  $('next-btn').onclick = () => { teachIndex++; showTeachCard(); };
+}
+
+// ============ TEST PHASE ============
+function startTest() {
+  phase = "test";
+  testIndex = 0;
+  // Each word tested in 3 ways
+  const words = levels[currentLevel].words;
+  testQueue = [];
+  words.forEach(w => {
+    [0, 1, 2].forEach(t => testQueue.push({ word: w, type: t }));
+  });
+  testQueue = shuffle(testQueue);
+  nextTest();
+}
+
+function nextTest() {
+  $('feedback').textContent = '';
+  $('next-btn').classList.add('hidden');
+  hintUsed = false;
+  updateHeader();
+
+  if (lives <= 0) { showEnd(false); return; }
+  if (testIndex >= testQueue.length) { showEnd(true); return; }
+
+  const item = testQueue[testIndex];
+  currentWord = item.word;
+  currentAnswer = currentWord.word;
+
+  if (item.type === 0) showEmojiToWord();
+  else if (item.type === 1) showWordToEmoji();
+  else showLetterScramble();
+}
+
+function showEmojiToWord() {
+  const allWords = levels[currentLevel].words;
+  const wrongs = shuffle(allWords.filter(w => w.word !== currentWord.word)).slice(0, 3);
+  const options = shuffle([currentWord, ...wrongs]);
+  $('game-area').innerHTML = `
+    <div class="phase-label test">${t().testLabel} ${testIndex + 1}/${testQueue.length}</div>
+    <div class="question">${t().whatIs}</div>
+    <div class="big-emoji">${currentWord.emoji}</div>
+    <div class="options">
+      ${options.map(o => `<button class="option-btn" onclick="checkAnswer('${o.word}', this)">${o.word}</button>`).join('')}
+    </div>
+    <div class="hint-text" id="hint-text"></div>
+    <button class="hint-btn" id="hint-btn" onclick="useHint()">${t().hint}</button>
+  `;
+}
+
+function showWordToEmoji() {
+  const allWords = levels[currentLevel].words;
+  const wrongs = shuffle(allWords.filter(w => w.word !== currentWord.word)).slice(0, 3);
+  const options = shuffle([currentWord, ...wrongs]);
+  $('game-area').innerHTML = `
+    <div class="phase-label test">${t().testLabel} ${testIndex + 1}/${testQueue.length}</div>
+    <div class="question">${t().listenChoose}</div>
+    <div class="word-display" onclick="speak('${currentWord.word}')">${currentWord.word} 🔊</div>
+    <div class="options">
+      ${options.map(o => `<button class="option-btn emoji-option" onclick="checkAnswer('${o.word}', this)">${o.emoji}</button>`).join('')}
+    </div>
+    <div class="hint-text" id="hint-text"></div>
+    <button class="hint-btn" id="hint-btn" onclick="useHint()">${t().hint}</button>
+  `;
+  speak(currentWord.word);
+}
+
+let placedLetters = [];
+function showLetterScramble() {
+  placedLetters = [];
+  const letters = currentWord.word.split('');
+  const extras = ['A','E','I','O','S','T','N'].filter(l => !currentWord.word.includes(l));
+  letters.push(...shuffle(extras).slice(0, 2));
+  const finalLetters = shuffle(letters);
+
+  $('game-area').innerHTML = `
+    <div class="phase-label test">${t().testLabel} ${testIndex + 1}/${testQueue.length}</div>
+    <div class="question">${t().arrangeLetters}</div>
+    <div class="big-emoji">${currentWord.emoji}</div>
+    <div class="letter-slots">
+      ${currentWord.word.split('').map((_, i) => `<div class="slot" id="slot-${i}"></div>`).join('')}
+    </div>
+    <div class="letters">
+      ${finalLetters.map((l, i) => `<button class="letter-btn" id="letter-${i}" onclick="placeLetter('${l}', ${i})">${l}</button>`).join('')}
+    </div>
+    <button class="next-btn yellow" onclick="resetSlots()">${t().clear}</button>
+    <div class="hint-text" id="hint-text"></div>
+    <button class="hint-btn" id="hint-btn" onclick="useHint()">${t().hint}</button>
+  `;
+}
+
+function placeLetter(letter, btnId) {
+  const slotIdx = placedLetters.length;
+  if (slotIdx >= currentAnswer.length) return;
+  const slot = $(`slot-${slotIdx}`);
+  slot.textContent = letter;
+  slot.classList.add('filled');
+  $(`letter-${btnId}`).classList.add('used');
+  placedLetters.push({ letter, btnId });
+
+  if (placedLetters.length === currentAnswer.length) {
+    const built = placedLetters.map(p => p.letter).join('');
+    setTimeout(() => checkAnswer(built, null), 400);
+  }
+}
+
+function resetSlots() {
+  placedLetters.forEach(p => $(`letter-${p.btnId}`)?.classList.remove('used'));
+  placedLetters = [];
+  currentAnswer.split('').forEach((_, i) => {
+    const slot = $(`slot-${i}`);
+    if (slot) { slot.textContent = ''; slot.classList.remove('filled'); }
+  });
+}
+
+function checkAnswer(answer, btn) {
+  const correct = answer === currentAnswer;
+  document.querySelectorAll('.option-btn, .letter-btn').forEach(b => b.style.pointerEvents = 'none');
+
+  if (correct) {
+    score += 10;
+    $('feedback').textContent = t().correct;
+    $('feedback').style.color = '#00b894';
+    if (btn) btn.classList.add('correct');
+    speak(currentWord.word);
+  } else {
+    lives--;
+    $('feedback').textContent = `❌ ${t().correctAns} ${currentAnswer} (${currentWord[lang]})`;
+    $('feedback').style.color = '#d63031';
+    if (btn) btn.classList.add('wrong');
+    speak(currentAnswer);
+  }
+  updateHeader();
+  testIndex++;
+  $('next-btn').classList.remove('hidden');
+  $('next-btn').textContent = t().next;
+  $('next-btn').onclick = nextTest;
+}
+
+// ============ END SCREEN ============
+function showEnd(won) {
+  phase = "end";
+  if (won && currentLevel === unlockedLevel && unlockedLevel < levels.length - 1) {
+    unlockedLevel++;
+  }
+  $('title').textContent = won ? '🏆 ' + t().youDidIt : '💪 ' + t().tryAgain;
+  $('game-area').innerHTML = `
+    <div class="end-screen">
+      <div class="trophy">${won ? '🏆' : '💪'}</div>
+      <h2>${won ? t().youDidIt : t().tryAgain}</h2>
+      <div style="font-size:24px;margin:20px 0;">⭐ ${score} ${t().points}</div>
+      ${won && currentLevel < levels.length - 1 ? `<div style="font-size:18px;color:#00b894;margin:10px;">${t().newLevel}</div>` : ''}
+      <button class="next-btn" onclick="beginTest()">${t().retryTest}</button>
+      <button class="next-btn yellow" onclick="showMenu()">${t().menu}</button>
+    </div>
+  `;
+  $('feedback').textContent = '';
+  $('next-btn').classList.add('hidden');
+}
+
+setLang(lang);
+showMenu();
+</script>
+</body>
+</html>
